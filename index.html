@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alabanzas en trompeta</title>
-<meta name="claude:search" content="Atril digital de alabanzas para trompeta con una pestaña por canción. Cada una trae un reproductor de práctica con digitación. Incluye estudios de escalas y flexibilidad. Diseño en vino y dorado latón.">
+<meta name="claude:search" content="Atril digital de alabanzas para trompeta con una pestaña por canción. Cada una reúne la partitura, que se abre con una clave, y su reproductor de práctica con digitación. Incluye estudios de escalas y flexibilidad. Diseño en vino y dorado latón.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#faf7f0,#17120c);--ink:light-dark(#22180c,#f3eadb);--mut:light-dark(#6d5d45,#b9a888);--line:light-dark(#dfd2b8,#3a2e1f);--card:light-dark(#fff,#221a11);--wine:#7b1e34;--brass:#f2cd6b}
@@ -27,7 +27,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6f9b
 .sw{display:flex;border:1px solid var(--wine);border-radius:10px;overflow:hidden}
 .sw button{min-height:44px;padding:0 16px;border:0;background:var(--card);color:var(--ink);font-weight:600}
 .sw [aria-pressed=true]{background:var(--wine);color:#fff}
-#ver{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--wine);color:#fff;font-weight:600;text-decoration:none}
 main{flex:1;min-height:0;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 #score{position:absolute;inset:0;overflow:auto;padding:14px 16px 40px;background:light-dark(#e9e0cd,#0f0b07)}
@@ -35,36 +34,43 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 #score label{display:flex;gap:10px;align-items:center;max-width:420px;margin:0 auto 12px;font-size:14px}
 #score input{flex:1;min-height:32px;accent-color:var(--wine)}
 #score p{max-width:920px;margin:0 auto 12px;font-size:14px}
+#score form{max-width:420px;margin:8vh auto 0;display:grid;gap:12px}#score form b{font:700 22px/1.2 Fraunces,Georgia,serif}#score form input{min-height:48px;padding:0 12px;border:1px solid var(--mut);border-radius:10px;background:var(--card);color:var(--ink);font:16px Inter,sans-serif}#score form button{min-height:48px;border:0;border-radius:10px;background:var(--wine);color:#fff;font-weight:600}#score form p{margin:0}
 .empty{max-width:520px!important;margin:12vh auto 0!important;font-size:17px!important}
 </style>
 </head>
 <body>
 <header class="top"><h1>Alabanzas en trompeta</h1><div class="tabs" id="tabs" role="tablist"></div></header>
 <div class="bar"><div><h2 id="t"></h2><p id="s"></p></div>
-<div class="sw"><button id="bS">Partitura</button><button id="bP">Práctica</button></div><a id="ver" target="_blank" rel="noopener" hidden>Partitura ↗</a></div>
+<div class="sw"><button id="bS">Partitura</button><button id="bP">Práctica</button></div></div>
 <main><div id="score"></div><div id="play"></div></main>
-<script src="canciones.js?v=2"></script>
+<script src="canciones.js?v=3"></script>
 <script>
 {
 const $=i=>document.getElementById(i),L=CANCIONES;
 let cur=null,view='';
 const tabs=$('tabs');
 L.forEach(c=>{const b=document.createElement('button'),k=document.createElement('small');b.textContent=c.titulo;k.textContent=c.instrumento;b.append(k);b.id='tab-'+c.id;b.setAttribute('role','tab');b.onclick=()=>go(c.id);tabs.append(b)});
-const pages=c=>Array.from({length:c.paginas||0},(_,i)=>`partituras/${c.partitura}-${i+1}.png`);
+const pages=c=>Array.from({length:c.paginas||0},(_,i)=>`partituras/${c.partitura}-${i+1}.bin`);
+let key=null;const mem={get(){try{return localStorage.getItem('clave')}catch(e){return null}},set(v){try{localStorage.setItem('clave',v)}catch(e){}}};
+async function derive(p){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:Uint8Array.from(atob(SAL),c=>c.charCodeAt(0))},b,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function abrir(u,k){const r=await fetch(u);if(!r.ok)throw new Error('red');const d=await r.arrayBuffer();const t=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12));return URL.createObjectURL(new Blob([t],{type:'image/png'}))}
+function pedir(c,s){const f=document.createElement('form');f.innerHTML='<b>Partitura protegida</b><p>Escribe la clave. Este dispositivo la recordará.</p><input id="clave" type="password" autocomplete="current-password" aria-label="Clave"><button>Ver partitura</button><p role="alert"></p>';const m=f.lastChild;
+  f.onsubmit=async e=>{e.preventDefault();m.textContent='Abriendo…';const p=f.clave.value.trim().toLowerCase();try{const k=await derive(p);await abrir(pages(c)[0],k);key=k;mem.set(p);if(cur===c)drawScore(c)}catch(x){m.textContent=x.message==='red'?'No se pudo descargar. Revisa tu conexión.':'Clave incorrecta.'}};s.append(f)}
 function theme(f){try{const t=document.documentElement.dataset.theme,r=f.contentDocument.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme}catch(e){}}
 function drawScore(c){
   const s=$('score');s.replaceChildren();s.scrollTop=0;
   if(c.nota){const p=document.createElement('p');p.textContent=c.nota;s.append(p)}
   if(!c.paginas){const p=document.createElement('p');p.className='empty';p.textContent=c.tecnica?'Este estudio no usa partitura: todo está en Práctica.':'Falta agregar la partitura de esta alabanza. La práctica ya está lista.';s.append(p);return}
+  if(!key){pedir(c,s);return}
   const l=document.createElement('label'),r=document.createElement('input');l.append('Tamaño',r);
   r.type='range';r.id='zoom';r.min=40;r.max=220;r.value=innerWidth>1000?75:100;r.oninput=()=>s.style.setProperty('--z',r.value+'%');r.oninput();s.append(l);
-  pages(c).forEach((u,i)=>{const m=new Image();m.src=u;m.alt=`${c.titulo}, página ${i+1}`;s.append(m)});
+  pages(c).forEach((u,i)=>{const m=new Image();abrir(u,key).then(x=>m.src=x,()=>{m.alt='No se pudo cargar esta página. Recarga e intenta otra vez.'});m.alt=`${c.titulo}, página ${i+1}`;s.append(m)});
 }
 function show(v){view=v;$('score').hidden=v!=='partitura';$('play').hidden=v!=='practica';$('bS').setAttribute('aria-pressed',v==='partitura');$('bP').setAttribute('aria-pressed',v==='practica');
   history.replaceState(null,'','#'+cur.id)}
 function go(id,v){
   const c=L.find(x=>x.id===id)||L[0];
-  if(c!==cur){cur=c;$('t').textContent=c.titulo;$('s').textContent=c.detalle;$('ver').hidden=!window.PARTITURAS_URL||!!c.tecnica;$('ver').href=(window.PARTITURAS_URL||'')+'#'+c.id;drawScore(c);
+  if(c!==cur){cur=c;$('t').textContent=c.titulo;$('s').textContent=c.detalle;drawScore(c);
     $('play').replaceChildren();
     if(c.practica){const f=document.createElement('iframe');f.title='Práctica de '+c.titulo;f.allow='autoplay';f.onload=()=>theme(f);f.src='practica/'+c.practica;$('play').append(f)}
     else{const p=document.createElement('p');p.className='empty';p.style.padding='0 16px';p.textContent='Esta alabanza todavía no tiene reproductor de práctica.';$('play').append(p)}
@@ -72,6 +78,7 @@ function go(id,v){
     $('tab-'+c.id).scrollIntoView({inline:'center',block:'nearest'});
     v=v||(c.paginas?'partitura':'practica')}
   show(v||view)}
+if(mem.get())derive(mem.get()).then(async k=>{await abrir(pages(L.find(c=>c.paginas))[0],k);key=k;drawScore(cur)}).catch(()=>{});
 $('bS').onclick=()=>show('partitura');$('bP').onclick=()=>show('practica');
 tabs.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=L[(L.indexOf(cur)+d+L.length)%L.length];go(n.id);$('tab-'+n.id).focus()}};
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
