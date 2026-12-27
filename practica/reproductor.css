@@ -1,0 +1,56 @@
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#14100a);--ink:light-dark(#22180c,#f4ead6);--mut:light-dark(#6d5c44,#b9a888);--brass:light-dark(#d9a93c,#8a6514);--brass2:light-dark(#f0cf72,#b48a2a);--wine:#7d1631;--card:light-dark(#fffdf7,#1f1910);--line:light-dark(#e6dcc6,#3a2f1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:Fraunces,Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{max-width:1100px;margin:auto;padding:20px 16px 8px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0}
+header p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.stage{background:linear-gradient(160deg,var(--brass2),var(--brass));color:#1d1406}
+.wrap{max-width:1100px;margin:auto;padding:18px 16px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin:14px 0}
+@media(max-width:620px){.main{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(64px,16vw,120px);font-weight:800;line-height:1}
+.snd{font-size:17px;margin-top:6px}
+.valves{display:flex;gap:18px;justify-content:center}
+.v{width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
+.cap{width:52px;height:52px;border-radius:50%;background:#fff7e0;border:3px solid #5a3f0c;box-shadow:0 10px 0 #5a3f0c;transition:transform .06s,box-shadow .06s}
+.v.on .cap{transform:translateY(9px);box-shadow:0 1px 0 #5a3f0c;background:var(--wine);border-color:#3e0817}
+.tube{width:40px;height:60px;background:#b98a26;border:3px solid #5a3f0c;border-radius:6px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.chip{flex:none;background:#fff7e0cc;border-radius:10px;padding:6px 10px;text-align:center;min-width:56px}
+.chip b{display:block;font-size:16px}.chip span{font-size:13px;color:#5a3f0c}
+.chip:first-child{background:#fff;outline:3px solid var(--wine)}
+.bar{height:8px;background:#5a3f0c33;border-radius:4px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--wine)}
+
+.ctl{max-width:1100px;margin:auto;padding:18px 16px 30px;display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--wine);border-color:var(--wine);color:#fff;min-width:150px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+label{display:flex;gap:8px;align-items:center;font-size:15px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=range]{width:200px;accent-color:var(--wine)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--wine)}
+.note{font-size:13px;color:var(--mut)}
+
+.chip{font:inherit;border:0;min-height:0;color:inherit;cursor:pointer;line-height:1.5}
+.chip:hover{background:#fff}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ex select{flex:1 1 260px;max-width:560px}
+select{max-width:100%}
+label{flex-wrap:wrap}
+[hidden]{display:none!important}
+.papel{background:var(--brass);padding:0 16px 18px}
+.hoja{max-width:1100px;margin:auto;background:#fff;color:#1b1b1b;border-radius:12px;padding:10px 12px;min-height:190px}
+.hoja p{margin:0;font-size:13px;color:#4c4c4c}
+#penta{overflow:hidden!important}
+#penta .abcjs-note{cursor:pointer}
+#penta .abcjs-lyric{fill:#1546c8}
+#penta .abcjs-note.on,#penta .abcjs-note.on *{fill:#a3123a;stroke:#a3123a}
+#penta .abcjs-note.on .abcjs-lyric,#penta .abcjs-note.on .abcjs-lyric *{stroke:none}

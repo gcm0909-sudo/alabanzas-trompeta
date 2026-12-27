@@ -2,81 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Escalas relativas para trompeta</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
-<style>
-  :root{
-    --bg:#f7f3ec; --card:#fffdf9; --ink:#1f1a14; --muted:#6f655a; --line:#e6ddd0;
-    --brass:#b9822b; --brass-d:#8a5c14; --maj:#b23a2b; --min:#2f7a4a; --hl:#d9480f;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.45}
-  header{padding:28px 18px 8px;max-width:880px;margin:0 auto}
-  h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,6vw,44px);margin:0 0 6px;letter-spacing:-.01em}
-  h1 span{color:var(--brass)}
-  .lead{color:var(--muted);margin:0 0 14px;font-size:15px}
-  .controls{position:sticky;top:0;z-index:5;background:rgba(247,243,236,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .controls .in{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px}
-  .seg button{border:0;background:transparent;padding:7px 12px;border-radius:999px;font:500 13px Inter;color:var(--muted);cursor:pointer}
-  .seg button.on{background:var(--ink);color:#fff}
-  .tempo{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
-  .tempo input{width:110px;accent-color:var(--brass)}
-  .stop{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font:500 13px Inter;cursor:pointer}
-  .note{max-width:880px;margin:10px auto 0;padding:0 18px;font-size:13px;color:var(--muted)}
-  .note b{color:var(--ink)}
-  main{max-width:880px;margin:0 auto;padding:14px 18px 40px}
-  .pair{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden}
-  .pair h2{margin:0;padding:10px 16px;font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);background:#fbf7f0}
-  .sc{padding:12px 14px 6px}
-  .sc + .sc{border-top:1px dashed var(--line)}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .sc h3{margin:0;font-family:Fraunces,serif;font-weight:600;font-size:20px}
-  .sc.maj h3 .k{color:var(--maj)} .sc.min h3 .k{color:var(--min)}
-  .sc h3 small{font:500 12px Inter;color:var(--muted);margin-left:6px}
-  .play{flex:none;border:0;background:var(--brass);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px Inter;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-  .play:hover{background:var(--brass-d)}
-  .play.playing{background:var(--ink)}
-  .staff{margin-top:4px}
-  .staff svg{max-width:100%}
-  .abcjs-note.hl path,.abcjs-note.hl{fill:var(--hl)!important}
-  .legend{font-size:12px;color:var(--muted);margin-top:2px}
-  footer{max-width:880px;margin:0 auto;padding:0 18px 40px;font-size:12.5px;color:var(--muted)}
-  footer h4{font:600 13px Inter;color:var(--ink);margin:0 0 6px}
-  footer ul{margin:0;padding-left:18px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reproductor.css?v=2">
 </head>
 <body>
-<header>
-  <h1>Escalas relativas <span>para trompeta</span></h1>
-  <p class="lead">Las 12 escalas mayores con su relativa menor natural. Debajo de cada nota tienes su nombre y la digitación de pistones (0 = al aire).</p>
-</header>
-
-<div class="controls"><div class="in">
-  <div class="seg" id="mode">
-    <button data-m="written" class="on">Como en la tabla</button>
-    <button data-m="concert">Para tocar con banda (Si♭)</button>
-  </div>
-  <label class="tempo">♩ = <b id="bpmv">80</b><input id="bpm" type="range" min="40" max="160" step="4" value="80"></label>
-  <button class="stop" id="stop">■ Detener</button>
-</div></div>
-<p class="note" id="modeNote"></p>
-
-<main id="list"></main>
-
-<footer>
-  <h4>Cómo practicarlas</h4>
-  <ul>
-    <li>Empieza lento (60–70) con notas largas y buen aire; sube el tempo solo cuando salgan limpias.</li>
-    <li>Practica cada mayor seguida de su relativa: comparten la misma armadura, solo cambia la nota de inicio.</li>
-    <li>Do♯ menor, Sol♯ menor, Sol♭ mayor y Mi♭ menor están corregidas respecto a la imagen original (allí faltaban alteraciones).</li>
-  </ul>
-</footer>
-
+<script src="abcjs.min.js"></script>
+<script src="reproductor.js?v=2"></script>
 <script>
+{
 const NAT=[0,2,4,5,7,9,11], LET="CDEFGAB", ES=["Do","Re","Mi","Fa","Sol","La","Si"];
 const MAJ=[2,2,1,2,2,2,1], MIN=[2,1,2,2,1,2,2];
 // Digitación trompeta (nota escrita, MIDI 54–84)
@@ -114,84 +49,14 @@ function makeAbc(sc,key){
   return {seq,abc:`X:1\nM:4/4\nL:1/4\nK:${key}\n${l1}\nw: ${nm.slice(0,8).join(" ")}\nw: ${fg.slice(0,8).join(" ")}\n${l2}\nw: ${nm.slice(8).join(" ")}\nw: ${fg.slice(8).join(" ")}\n`};
 }
 
-let mode="written", scales=[];
-function render(){
-  const list=document.getElementById("list"); list.innerHTML=""; scales=[];
-  document.getElementById("modeNote").innerHTML = mode==="written"
-    ? "<b>Como en la tabla:</b> lees y digitas las notas tal como aparecen en la imagen. El audio reproduce el sonido real de una trompeta en Si♭ (suena un tono más grave que lo escrito)."
-    : "<b>Para tocar con banda:</b> cada escala está escrita un tono más arriba para que, en tu trompeta en Si♭, <i>suene</i> igual que la de la tabla (útil con piano, guitarra o el grupo de alabanza).";
-  PAIRS.forEach(([M,m])=>{
-    const box=document.createElement("section"); box.className="pair";
-    const items=[[M,MAJ,"maj","mayor",""],[m,MIN,"min","menor","m"]].map(([t,steps,cls,lab,suf])=>{
-      const orig=parse(t); const w= mode==="written"?orig:up2(orig);
-      const sc=build(w,steps); const key=LET[w.L]+accStr(w.a,false)+suf;
-      return {orig,w,sc,key,cls,lab,suf};
-    });
-    box.innerHTML=`<h2>${nameEs(items[0].orig)} mayor · ${nameEs(items[1].orig)} menor — relativas</h2>`;
-    items.forEach(it=>{
-      const idx=scales.length; const {seq,abc}=makeAbc(it.sc,it.key);
-      const d=document.createElement("div"); d.className="sc "+it.cls;
-      const sub = mode==="concert" ? `<small>suena ${nameEs(it.orig)} ${it.lab}</small>` : "";
-      d.innerHTML=`<div class="row"><h3><span class="k">${nameEs(it.w)}</span> ${it.lab}${sub}</h3><button class="play" data-i="${idx}">▶ Escuchar</button></div><div class="staff" id="st${idx}"></div>`;
-      box.appendChild(d);
-      scales.push({seq,abc});
-    });
-    list.appendChild(box);
-  });
-  scales.forEach((s,i)=>{
-    ABCJS.renderAbc("st"+i,s.abc,{responsive:"resize",add_classes:true,staffwidth:380,paddingtop:0,paddingbottom:4,paddingleft:0,paddingright:0,scale:1.1});
-    s.els=[...document.querySelectorAll("#st"+i+" .abcjs-note")];
-  });
+const LISTA=PAIRS.flatMap(([M,m])=>[[M,MAJ,'mayor',''],[m,MIN,'menor','m']]);
+const escala=(p,i)=>{const[t,st,,suf]=LISTA[i],w=p?up2(parse(t)):parse(t);const r=makeAbc(build(w,st),'C');r.cl=[0,2,4,-1,1,3,5][w.L]+7*w.a-(suf?3:0);return r};
+const datos=(p,i)=>{const M={},E=escala(p,i);E.seq.forEach((n,k,q)=>{const m=Math.floor(k/4)+1;(M[m]=M[m]||[]).push([k%4,k===q.length-1?2:1,[midiOf(n)],[nameEs(n)+n.o],FING[midiOf(n)],''])});
+ return{M,orden:[1,2,3,4].map(m=>[m,'']),tempo:80,clave:()=>E.cl,sec:[[0,'Desde el inicio']]}};
+Reproductor({id:'relativas',titulo:'Escalas relativas',sub:'Trompeta en Si♭ · 12 mayores con su relativa menor natural · práctica con digitación',tempo:{min:40},partes:['Como en la tabla','Para tocar con banda (Si♭)'],
+ejercicios:LISTA.map(([t,,q])=>nameEs(parse(t))+' '+q),datos,
+nota:'Practica cada mayor seguida de su relativa: comparten la misma armadura y solo cambia la nota de inicio. «Para tocar con banda» escribe la escala un tono más arriba, para que suene igual que el piano o la guitarra. Empieza entre 60 y 70 y sube solo cuando salga limpia.'});
 }
-
-// ---- Audio ----
-let ctx=null, nodes=[], timers=[], playingBtn=null;
-function stopAll(){
-  timers.forEach(clearTimeout); timers=[];
-  nodes.forEach(n=>{try{n.stop()}catch(e){}}); nodes=[];
-  document.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));
-  if(playingBtn){playingBtn.classList.remove("playing");playingBtn.textContent="▶ Escuchar";playingBtn=null}
-}
-function tone(freq,t,dur){
-  const o1=ctx.createOscillator(), o2=ctx.createOscillator(), f=ctx.createBiquadFilter(), g=ctx.createGain();
-  const vib=ctx.createOscillator(), vg=ctx.createGain();
-  o1.type="sawtooth"; o2.type="square"; o1.frequency.value=freq; o2.frequency.value=freq;
-  vib.frequency.value=5.2; vg.gain.value=freq*0.004; vib.connect(vg); vg.connect(o1.frequency); vg.connect(o2.frequency);
-  const m=ctx.createGain(); m.gain.value=0.35; o2.connect(m);
-  f.type="lowpass"; f.Q.value=1.2;
-  f.frequency.setValueAtTime(freq*2,t); f.frequency.linearRampToValueAtTime(Math.min(freq*7,5500),t+0.06);
-  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.22,t+0.04);
-  g.gain.setValueAtTime(0.18,t+dur*0.85); g.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.98);
-  o1.connect(f); m.connect(f); f.connect(g); g.connect(ctx.destination);
-  [o1,o2,vib].forEach(o=>{o.start(t);o.stop(t+dur);nodes.push(o)});
-}
-function play(i,btn){
-  const again = playingBtn===btn; stopAll(); if(again)return;
-  try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); ctx.resume(); }catch(e){return}
-  const bpm=+document.getElementById("bpm").value, beat=60/bpm, s=scales[i];
-  let t=ctx.currentTime+0.08; const t0=t;
-  s.seq.forEach((n,k)=>{
-    const dur=k===s.seq.length-1?beat*2:beat;
-    const sounding=midiOf(n)-2; // trompeta en Si♭
-    tone(440*Math.pow(2,(sounding-69)/12),t,dur);
-    const el=s.els[k], ms=(t-t0)*1000+80;
-    timers.push(setTimeout(()=>{s.els.forEach(e=>e.classList.remove("hl")); el&&el.classList.add("hl")},ms));
-    t+=dur;
-  });
-  timers.push(setTimeout(stopAll,(t-t0)*1000+150));
-  playingBtn=btn; btn.classList.add("playing"); btn.textContent="■ Detener";
-}
-
-document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest(".play"); if(b)play(+b.dataset.i,b)});
-document.getElementById("stop").onclick=stopAll;
-document.getElementById("bpm").oninput=e=>document.getElementById("bpmv").textContent=e.target.value;
-document.getElementById("mode").addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(!b)return; stopAll();
-  document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x===b));
-  mode=b.dataset.m; render();
-});
-function boot(){ if(window.ABCJS)render(); else setTimeout(boot,100) }
-boot();
 </script>
 </body>
 </html>

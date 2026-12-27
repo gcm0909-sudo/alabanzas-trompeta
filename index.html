@@ -72,7 +72,7 @@ function go(id,v){
   const c=L.find(x=>x.id===id)||L[0];
   if(c!==cur){cur=c;$('t').textContent=c.titulo;$('s').textContent=c.detalle;drawScore(c);
     $('play').replaceChildren();
-    if(c.practica){const f=document.createElement('iframe');f.title='Práctica de '+c.titulo;f.allow='autoplay';f.onload=()=>theme(f);f.src='practica/'+c.practica;$('play').append(f)}
+    if(c.practica){const f=document.createElement('iframe');f.title='Práctica de '+c.titulo;f.allow='autoplay';f.onload=()=>theme(f);f.src='practica/'+c.practica+'?v=5';$('play').append(f)}
     else{const p=document.createElement('p');p.className='empty';p.style.padding='0 16px';p.textContent='Esta alabanza todavía no tiene reproductor de práctica.';$('play').append(p)}
     [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+c.id));
     $('tab-'+c.id).scrollIntoView({inline:'center',block:'nearest'});

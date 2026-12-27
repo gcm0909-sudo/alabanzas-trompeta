@@ -1,176 +1,26 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Siempre estuviste aquí · práctica de trompeta</title>
 <meta name="claude:search" content="Reproductor de práctica para las partes de Trompeta en Si bemol 1 y 2 de una canción de alabanza en 12/8. Muestra la nota escrita, cómo suena, los pistones que se presionan y las próximas notas, con tempo, metrónomo, cuenta inicial e inicio por compás. Escenario dorado latón con botón vino; es un entrenador de digitación tipo play-along.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e4,#14100b);--ink:light-dark(#22180c,#f3ead6);--mut:light-dark(#6f5e45,#b9a888);--card:light-dark(#fffaf0,#1f1912);--line:light-dark(#e3d6b8,#3a2f22);--brass:light-dark(#c9982e,#a87a1c);--brass2:light-dark(#e8c463,#d1a640);--wine:#7d1f2e;--wine2:#9c2a3b;--blue:light-dark(#1740c9,#7aa0ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.serif{font-family:Fraunces,Georgia,serif}
-button,select,input{font:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-.stage{background:radial-gradient(120% 90% at 30% 0%,var(--brass2),var(--brass) 55%,light-dark(#8e6514,#5e420c));color:#1c1306;padding:18px 16px 22px}
-.wrap{max-width:1100px;margin:0 auto}
-.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
-.top h1{margin:0;font-size:clamp(26px,5vw,40px);line-height:1.05;font-weight:800}
-.top p{margin:0;font-size:14px;opacity:.8}
-.parts{display:flex;gap:6px;margin:14px 0 6px}
-.parts button{flex:1;min-height:44px;border:2px solid #1c1306;background:transparent;color:#1c1306;border-radius:999px;font-weight:700;cursor:pointer}
-.parts button[aria-pressed=true]{background:#1c1306;color:var(--brass2)}
-.disp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}
-@media(max-width:620px){.disp{grid-template-columns:minmax(0,1fr)}}
-.meas{font-size:14px;font-weight:600;letter-spacing:.02em;opacity:.85}
-.note{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(64px,16vw,124px);line-height:1;margin:2px 0}
-.sounds{font-size:15px;opacity:.85}
-.valves{display:flex;gap:14px;justify-content:center;align-items:flex-end;padding:8px 0}
-.v{display:flex;flex-direction:column;align-items:center;gap:6px}
-.cap{width:clamp(58px,15vw,84px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7dc,#d8b25a 60%,#8a6415);border:3px solid #3b2a08;box-shadow:0 10px 0 #3b2a08;transition:transform .06s,box-shadow .06s,background .06s;display:grid;place-items:center;font:800 26px Fraunces,serif;color:#3b2a08}
-.cap.on{transform:translateY(9px);box-shadow:0 1px 0 #3b2a08;background:radial-gradient(circle at 35% 30%,#fff,#f0c44c 55%,var(--wine))}
-.stem{width:16px;height:26px;background:#3b2a08;border-radius:0 0 6px 6px}
-.fing{text-align:center;font:800 22px Inter;color:#1c1306;margin-top:4px}
-.strip{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-.chip{flex:none;min-width:54px;padding:6px 8px;border-radius:10px;background:rgba(255,250,235,.55);text-align:center;font-size:13px;line-height:1.2}
-.chip b{display:block;font-size:15px}
-.chip i{font-style:normal;color:#1838b0;font-weight:700}
-.chip.now{background:#1c1306;color:var(--brass2)}.chip.now i{color:#fff}
-.bar{height:8px;border-radius:9px;background:rgba(28,19,6,.2);margin-top:10px;overflow:hidden}
-.bar div{height:100%;width:0;background:var(--wine)}
-</style>
-<section class="stage"><div class="wrap">
- <div class="top"><h1>Siempre estuviste aquí</h1><p>Trompeta en Si♭ · 12/8 · ♪ = 180</p></div>
- <div class="parts" role="group" aria-label="Parte"><button id="p1" aria-pressed="true">Trompeta 1</button><button id="p2" aria-pressed="false">Trompeta 2</button></div>
- <div class="disp">
-  <div><div class="meas" id="meas">Compás —</div><div class="note" id="note">—</div><div class="sounds" id="snd">Pulsa Reproducir para empezar</div></div>
-  <div><div class="valves" id="valves"></div><div class="fing" id="fing">&nbsp;</div></div>
- </div>
- <div class="strip" id="strip"></div>
- <div class="bar"><div id="prog"></div></div>
-</div></section>
-<style>
-.ctl{padding:18px 16px 30px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.play{min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--wine);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
-.play:hover{background:var(--wine2)}
-.sec{min-height:52px;padding:0 20px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.box label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px;font-weight:600}
-.box select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
-input[type=range]{width:100%;accent-color:var(--wine);height:32px}
-.tv{font:700 22px Fraunces,serif}
-.chk{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px}
-.chk input{width:22px;height:22px;accent-color:var(--wine)}
-.note2{font-size:13px;color:var(--mut);margin-top:16px}
-</style>
-<section class="ctl"><div class="wrap">
- <div class="row"><button class="play" id="play">▶ Reproducir</button><button class="sec" id="stop">■ Detener</button></div>
- <div class="grid">
-  <div class="box"><label for="tempo">Tempo</label><div class="tv" id="tv">♪ = 180</div><input type="range" id="tempo" min="90" max="240" step="5" value="180"></div>
-  <div class="box"><label for="start">Empezar en</label><select id="start"></select></div>
-  <div class="box"><label>Opciones</label>
-   <label class="chk" style="color:var(--ink);font-weight:400"><input type="checkbox" id="skip" checked>Saltar silencios largos</label>
-   <label class="chk" style="color:var(--ink);font-weight:400"><input type="checkbox" id="met" checked>Metrónomo (pulso ♩.)</label>
-   <label class="chk" style="color:var(--ink);font-weight:400"><input type="checkbox" id="cnt" checked>Cuenta de un compás</label>
-   <label class="chk" style="color:var(--ink);font-weight:400"><input type="checkbox" id="both">Escuchar también la otra trompeta</label>
-  </div>
- </div>
- <p class="note2">Suena en tono real (un tono más abajo de lo escrito). Ritmos y notas transcritos de la partitura; si algún compás no coincide, avísame y lo corrijo.</p>
-</div></section>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reproductor.css?v=2">
+</head>
+<body>
+<script src="abcjs.min.js"></script>
+<script src="reproductor.js?v=2"></script>
 <script>
 {
 const P={"1":[[6,0.0,0.5,79,"0","Sol5",""],[6,0.5,0.5,78,"2","Fa\u266f5",""],[6,1.0,5.0,79,"0","Sol5",""],[7,0.0,0.5,79,"0","Sol5",""],[7,0.5,0.5,78,"2","Fa\u266f5",""],[7,1.0,5.0,79,"0","Sol5",""],[7,9.0,1,79,"0","Sol5",""],[7,10.0,1,78,"2","Fa\u266f5",""],[7,11.0,1,74,"1","Re5",""],[8,0.0,12.0,76,"0","Mi5",""],[9,0.0,12.0,74,"1","Re5",""],[18,2.0,1,71,"2","Si4","s"],[18,3.0,1,71,"2","Si4","s"],[18,4.0,1,72,"0","Do5","s"],[18,5.0,1,71,"2","Si4","s"],[18,6.0,0.5,74,"1","Re5",""],[18,6.5,0.5,72,"0","Do5",""],[18,7.0,5.0,74,"1","Re5",""],[22,0.0,3.0,72,"0","Do5",""],[22,3.0,3.0,74,"1","Re5",""],[22,6.0,3.0,76,"0","Mi5",""],[22,9.0,3.0,77,"1","Mi\u266f5",""],[23,0.0,3.0,78,"2","Fa\u266f5",""],[23,3.0,3.0,79,"0","Sol5",""],[23,6.0,6.0,81,"12","La5","a"],[24,3.0,2,71,"2","Si4",""],[24,5.0,1,72,"0","Do5",""],[24,6.0,6.0,74,"1","Re5",""],[25,3.0,2,78,"2","Fa\u266f5",""],[25,5.0,1,79,"0","Sol5","s"],[25,6.0,0.5,78,"2","Fa\u266f5",""],[25,6.5,0.5,76,"0","Mi5",""],[25,7.0,5.0,78,"2","Fa\u266f5",""],[26,0.0,6.0,76,"0","Mi5",""],[27,1.0,1,71,"2","Si4","s"],[27,2.0,1,72,"0","Do5","s"],[27,3.0,1,74,"1","Re5","s"],[27,4.0,1,76,"0","Mi5","s"],[27,5.0,1,78,"2","Fa\u266f5","s"],[27,6.0,0.5,72,"0","Do5",""],[27,6.5,0.5,74,"1","Re5",""],[27,7.0,5.0,72,"0","Do5",""],[28,3.0,2,71,"2","Si4",""],[28,5.0,1,72,"0","Do5",""],[28,6.0,6.0,74,"1","Re5",""],[29,3.0,2,78,"2","Fa\u266f5",""],[29,5.0,1,79,"0","Sol5","s"],[29,6.0,0.5,78,"2","Fa\u266f5",""],[29,6.5,0.5,76,"0","Mi5",""],[29,7.0,5.0,78,"2","Fa\u266f5",""],[30,0.0,6.0,76,"0","Mi5",""],[33,0.0,4.0,74,"1","Re5",""],[33,4.0,1,76,"0","Mi5",""],[33,5.0,1,78,"2","Fa\u266f5",""],[33,6.0,3.0,79,"0","Sol5",""],[33,9.0,3.0,78,"2","Fa\u266f5",""],[34,0.0,3.0,79,"0","Sol5",""],[34,3.0,1,79,"0","Sol5",""],[34,4.0,1,78,"2","Fa\u266f5",""],[34,5.0,1,74,"1","Re5",""],[34,6.0,6.0,76,"0","Mi5",""],[35,9.0,1,79,"0","Sol5",""],[35,10.0,1,78,"2","Fa\u266f5",""],[35,11.0,1,74,"1","Re5",""],[36,0.0,12.0,76,"0","Mi5",""],[37,0.0,12.0,74,"1","Re5",""],[46,2.0,1,71,"2","Si4","s"],[46,3.0,1,71,"2","Si4","s"],[46,4.0,1,72,"0","Do5","s"],[46,5.0,1,71,"2","Si4","s"],[46,6.0,0.5,74,"1","Re5",""],[46,6.5,0.5,72,"0","Do5",""],[46,7.0,5.0,74,"1","Re5",""],[50,0.0,3.0,72,"0","Do5",""],[50,3.0,3.0,74,"1","Re5",""],[50,6.0,3.0,76,"0","Mi5",""],[50,9.0,3.0,77,"1","Mi\u266f5",""],[51,0.0,3.0,78,"2","Fa\u266f5",""],[51,3.0,3.0,79,"0","Sol5",""],[51,6.0,6.0,81,"12","La5","a"],[52,3.0,2,71,"2","Si4",""],[52,5.0,1,72,"0","Do5",""],[52,6.0,6.0,74,"1","Re5",""],[53,3.0,2,78,"2","Fa\u266f5",""],[53,5.0,1,79,"0","Sol5","s"],[53,6.0,0.5,78,"2","Fa\u266f5",""],[53,6.5,0.5,76,"0","Mi5",""],[53,7.0,5.0,78,"2","Fa\u266f5",""],[54,0.0,6.0,76,"0","Mi5",""],[55,1.0,1,71,"2","Si4","s"],[55,2.0,1,72,"0","Do5","s"],[55,3.0,1,74,"1","Re5","s"],[55,4.0,1,76,"0","Mi5","s"],[55,5.0,1,78,"2","Fa\u266f5","s"],[55,6.0,0.5,72,"0","Do5",""],[55,6.5,0.5,74,"1","Re5",""],[55,7.0,5.0,72,"0","Do5",""],[56,3.0,2,71,"2","Si4",""],[56,5.0,1,72,"0","Do5",""],[56,6.0,6.0,74,"1","Re5",""],[57,3.0,2,78,"2","Fa\u266f5",""],[57,5.0,1,79,"0","Sol5","s"],[57,6.0,0.5,78,"2","Fa\u266f5",""],[57,6.5,0.5,76,"0","Mi5",""],[57,7.0,5.0,78,"2","Fa\u266f5",""],[58,0.0,6.0,76,"0","Mi5",""],[74,0.0,1,74,"1","Re5",""],[74,1.0,2,74,"1","Re5","s"],[74,3.0,1,74,"1","Re5",""],[74,4.0,2,74,"1","Re5","s"],[74,6.0,1,74,"1","Re5",""],[74,7.0,2,74,"1","Re5","s"],[74,9.0,1,76,"0","Mi5",""],[74,10.0,1,78,"2","Fa\u266f5",""],[74,11.0,1,80,"23","Sol\u266f5",""],[75,0.0,6.0,81,"12","La5",""],[76,3.0,2,80,"23","Sol\u266f5",""],[76,5.0,1,81,"12","La5","s"],[76,6.0,0.5,80,"23","Sol\u266f5",""],[76,6.5,0.5,78,"2","Fa\u266f5",""],[76,7.0,5.0,80,"23","Sol\u266f5",""],[77,0.0,6.0,78,"2","Fa\u266f5",""],[78,1.0,1,73,"12","Do\u266f5","s"],[78,2.0,1,74,"1","Re5","s"],[78,3.0,1,76,"0","Mi5","s"],[78,4.0,1,78,"2","Fa\u266f5","s"],[78,5.0,1,80,"23","Sol\u266f5","s"],[78,6.0,0.5,74,"1","Re5",""],[78,6.5,0.5,76,"0","Mi5",""],[78,7.0,5.0,74,"1","Re5",""],[79,3.0,2,73,"12","Do\u266f5",""],[79,5.0,1,74,"1","Re5",""],[79,6.0,6.0,76,"0","Mi5",""],[80,3.0,2,80,"23","Sol\u266f5",""],[80,5.0,1,81,"12","La5","s"],[80,6.0,0.5,80,"23","Sol\u266f5",""],[80,6.5,0.5,78,"2","Fa\u266f5",""],[80,7.0,5.0,80,"23","Sol\u266f5",""],[81,0.0,6.0,78,"2","Fa\u266f5",""],[85,0.0,0.5,73,"12","Do\u266f5",""],[85,0.5,0.5,71,"2","Si4",""],[85,1.0,2,73,"12","Do\u266f5",""],[85,4.0,1,71,"2","Si4","s"],[85,5.0,1,73,"12","Do\u266f5","s"],[85,6.0,2,74,"1","Re5",""],[85,8.0,1,73,"12","Do\u266f5",""],[85,9.0,2,71,"2","Si4",""],[85,11.0,1,69,"12","La4",""],[86,0.0,12.0,76,"0","Mi5",""],[87,0.0,0.5,81,"12","La5",""],[87,0.5,1,81,"12","La5","s"],[87,1.5,1,81,"12","La5","s"],[87,2.5,0.5,81,"12","La5",""],[87,3.0,0.5,81,"12","La5",""],[87,3.5,1,81,"12","La5","s"],[87,4.5,1,81,"12","La5","s"],[87,5.5,0.5,81,"12","La5",""],[87,6.0,1,81,"12","La5","s"],[87,7.0,0.5,69,"12","La4",""],[87,7.5,0.5,69,"12","La4",""],[87,8.0,0.5,69,"12","La4",""],[87,8.5,0.5,69,"12","La4",""],[87,9.0,1,69,"12","La4","s"]],"2":[[6,0.0,0.5,71,"2","Si4",""],[6,0.5,0.5,69,"12","La4",""],[6,1.0,5.0,71,"2","Si4",""],[7,0.0,0.5,71,"2","Si4",""],[7,0.5,0.5,69,"12","La4",""],[7,1.0,5.0,71,"2","Si4",""],[7,9.0,1,71,"2","Si4",""],[7,10.0,1,69,"12","La4",""],[7,11.0,1,66,"2","Fa\u266f4",""],[8,0.0,12.0,67,"0","Sol4",""],[9,0.0,12.0,66,"2","Fa\u266f4",""],[18,2.0,1,67,"0","Sol4","s"],[18,3.0,1,67,"0","Sol4","s"],[18,4.0,1,69,"12","La4","s"],[18,5.0,1,67,"0","Sol4","s"],[18,6.0,0.5,71,"2","Si4",""],[18,6.5,0.5,69,"12","La4",""],[18,7.0,5.0,71,"2","Si4",""],[22,0.0,3.0,64,"12","Mi4",""],[22,3.0,3.0,66,"2","Fa\u266f4",""],[22,6.0,3.0,67,"0","Sol4",""],[22,9.0,3.0,68,"23","Sol\u266f4",""],[23,0.0,3.0,69,"12","La4",""],[23,3.0,3.0,71,"2","Si4",""],[23,6.0,6.0,72,"0","Do5","a"],[24,3.0,2,67,"0","Sol4",""],[24,5.0,1,69,"12","La4",""],[24,6.0,6.0,71,"2","Si4",""],[25,3.0,2,74,"1","Re5",""],[25,5.0,1,76,"0","Mi5","s"],[25,6.0,0.5,74,"1","Re5",""],[25,6.5,0.5,73,"12","Do\u266f5",""],[25,7.0,5.0,74,"1","Re5",""],[26,0.0,6.0,72,"0","Do5",""],[27,1.0,1,67,"0","Sol4","s"],[27,2.0,1,69,"12","La4","s"],[27,3.0,1,71,"2","Si4","s"],[27,4.0,1,72,"0","Do5","s"],[27,5.0,1,74,"1","Re5","s"],[27,6.0,0.5,69,"12","La4",""],[27,6.5,0.5,71,"2","Si4",""],[27,7.0,5.0,69,"12","La4",""],[28,3.0,2,67,"0","Sol4",""],[28,5.0,1,69,"12","La4",""],[28,6.0,6.0,71,"2","Si4",""],[29,3.0,2,74,"1","Re5",""],[29,5.0,1,76,"0","Mi5","s"],[29,6.0,0.5,74,"1","Re5",""],[29,6.5,0.5,73,"12","Do\u266f5",""],[29,7.0,5.0,74,"1","Re5",""],[30,0.0,6.0,72,"0","Do5",""],[33,0.0,4.0,71,"2","Si4",""],[33,4.0,1,72,"0","Do5",""],[33,5.0,1,74,"1","Re5",""],[33,6.0,3.0,71,"2","Si4",""],[33,9.0,3.0,69,"12","La4",""],[34,0.0,3.0,71,"2","Si4",""],[34,3.0,1,71,"2","Si4",""],[34,4.0,1,69,"12","La4",""],[34,5.0,1,66,"2","Fa\u266f4",""],[34,6.0,6.0,67,"0","Sol4",""],[35,9.0,1,71,"2","Si4",""],[35,10.0,1,69,"12","La4",""],[35,11.0,1,66,"2","Fa\u266f4",""],[36,0.0,12.0,67,"0","Sol4",""],[37,0.0,12.0,66,"2","Fa\u266f4",""],[46,2.0,1,67,"0","Sol4","s"],[46,3.0,1,67,"0","Sol4","s"],[46,4.0,1,69,"12","La4","s"],[46,5.0,1,67,"0","Sol4","s"],[46,6.0,0.5,71,"2","Si4",""],[46,6.5,0.5,69,"12","La4",""],[46,7.0,5.0,71,"2","Si4",""],[50,0.0,3.0,69,"12","La4",""],[50,3.0,3.0,71,"2","Si4",""],[50,6.0,3.0,72,"0","Do5",""],[50,9.0,3.0,73,"12","Do\u266f5",""],[51,0.0,3.0,74,"1","Re5",""],[51,3.0,3.0,76,"0","Mi5",""],[51,6.0,6.0,78,"2","Fa\u266f5","a"],[52,3.0,2,67,"0","Sol4",""],[52,5.0,1,69,"12","La4",""],[52,6.0,6.0,71,"2","Si4",""],[53,3.0,2,74,"1","Re5",""],[53,5.0,1,76,"0","Mi5","s"],[53,6.0,0.5,74,"1","Re5",""],[53,6.5,0.5,73,"12","Do\u266f5",""],[53,7.0,5.0,74,"1","Re5",""],[54,0.0,6.0,72,"0","Do5",""],[55,1.0,1,67,"0","Sol4","s"],[55,2.0,1,69,"12","La4","s"],[55,3.0,1,71,"2","Si4","s"],[55,4.0,1,72,"0","Do5","s"],[55,5.0,1,74,"1","Re5","s"],[55,6.0,0.5,69,"12","La4",""],[55,6.5,0.5,71,"2","Si4",""],[55,7.0,5.0,69,"12","La4",""],[56,3.0,2,67,"0","Sol4",""],[56,5.0,1,69,"12","La4",""],[56,6.0,6.0,71,"2","Si4",""],[57,3.0,2,74,"1","Re5",""],[57,5.0,1,76,"0","Mi5","s"],[57,6.0,0.5,74,"1","Re5",""],[57,6.5,0.5,73,"12","Do\u266f5",""],[57,7.0,5.0,74,"1","Re5",""],[58,0.0,6.0,72,"0","Do5",""],[74,0.0,1,66,"2","Fa\u266f4",""],[74,1.0,2,66,"2","Fa\u266f4","s"],[74,3.0,1,66,"2","Fa\u266f4",""],[74,4.0,2,66,"2","Fa\u266f4","s"],[74,6.0,1,68,"23","Sol\u266f4",""],[74,7.0,2,68,"23","Sol\u266f4","s"],[74,9.0,1,68,"23","Sol\u266f4",""],[74,10.0,1,69,"12","La4",""],[74,11.0,1,71,"2","Si4",""],[75,0.0,6.0,73,"12","Do\u266f5",""],[76,3.0,2,76,"0","Mi5",""],[76,5.0,1,78,"2","Fa\u266f5","s"],[76,6.0,0.5,76,"0","Mi5",""],[76,6.5,0.5,75,"2","Re\u266f5",""],[76,7.0,5.0,76,"0","Mi5",""],[77,0.0,6.0,74,"1","Re5",""],[78,1.0,1,69,"12","La4","s"],[78,2.0,1,71,"2","Si4","s"],[78,3.0,1,73,"12","Do\u266f5","s"],[78,4.0,1,74,"1","Re5","s"],[78,5.0,1,76,"0","Mi5","s"],[78,6.0,0.5,71,"2","Si4",""],[78,6.5,0.5,73,"12","Do\u266f5",""],[78,7.0,5.0,71,"2","Si4",""],[79,3.0,2,69,"12","La4",""],[79,5.0,1,71,"2","Si4",""],[79,6.0,6.0,73,"12","Do\u266f5",""],[80,3.0,2,76,"0","Mi5",""],[80,5.0,1,78,"2","Fa\u266f5","s"],[80,6.0,0.5,76,"0","Mi5",""],[80,6.5,0.5,75,"2","Re\u266f5",""],[80,7.0,5.0,76,"0","Mi5",""],[81,0.0,6.0,74,"1","Re5",""],[85,0.0,0.5,64,"12","Mi4",""],[85,0.5,0.5,62,"13","Re4",""],[85,1.0,2,64,"12","Mi4",""],[85,4.0,1,62,"13","Re4","s"],[85,5.0,1,64,"12","Mi4","s"],[85,6.0,2,66,"2","Fa\u266f4",""],[85,8.0,1,64,"12","Mi4",""],[85,9.0,2,62,"13","Re4",""],[85,11.0,1,61,"123","Do\u266f4",""],[86,0.0,12.0,73,"12","Do\u266f5",""],[87,0.0,0.5,69,"12","La4",""],[87,0.5,1,69,"12","La4","s"],[87,1.5,1,69,"12","La4","s"],[87,2.5,0.5,69,"12","La4",""],[87,3.0,0.5,69,"12","La4",""],[87,3.5,1,69,"12","La4","s"],[87,4.5,1,69,"12","La4","s"],[87,5.5,0.5,69,"12","La4",""],[87,6.0,1,69,"12","La4","s"],[87,7.0,0.5,69,"12","La4",""],[87,7.5,0.5,69,"12","La4",""],[87,8.0,0.5,69,"12","La4",""],[87,8.5,0.5,69,"12","La4",""],[87,9.0,1,69,"12","La4","s"]]};
-const ES=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
-const nm=m=>ES[m%12]+(Math.floor(m/12)-1);
 const SECS=[[6,'Entrada · c. 6'],[18,'A · c. 18'],[22,'c. 22'],[24,'B · c. 24'],[33,'Interludio · c. 33'],[46,'A · c. 46'],[52,'B · c. 52'],[74,'D · c. 74'],[75,'B · c. 75 (La mayor)'],[85,'E · final · c. 85'],[1,'Desde el inicio · c. 1']];
-const $=i=>document.getElementById(i);
-const S={part:'1',tempo:180,start:6,skip:true,met:true,cnt:true,both:false};
-$('start').innerHTML=SECS.map(([m,t])=>`<option value="${m}">${t}</option>`).join('');
-$('valves').innerHTML=[1,2,3].map(i=>`<div class="v"><div class="cap" id="c${i}">${i}</div><div class="stem"></div></div>`).join('');
-let ctx,master,playing=false,plan=[],t0=0,eSec=0,startIdx=0,timer=null,raf=0,offs=0,pausedAt=null;
-const flat=k=>P[k].map(n=>({m:n[0],t:n[1],d:n[2],mid:n[3],f:n[4],nm:n[5],a:n[6]}));
-const N={1:flat('1'),2:flat('2')};
-function apply(){
- $('p1').setAttribute('aria-pressed',S.part==='1');$('p2').setAttribute('aria-pressed',S.part==='2');
- $('tempo').value=S.tempo;$('tv').textContent=`♪ = ${S.tempo}  ·  ♩. = ${Math.round(S.tempo/3)}`;
- $('start').value=S.start;['skip','met','cnt','both'].forEach(k=>$(k).checked=S[k]);
- if(!playing)preview();
-}
-function heard(){return S.both?['1','2']:[S.part]}
-function hasSound(m,parts){return parts.some(k=>N[k].some(n=>{const a=(n.m-1)*12+n.t,b=a+n.d;return b>(m-1)*12&&a<m*12}))}
-function buildPlan(from){const ps=heard(),out=[];for(let m=from;m<=87;m++){if(S.skip&&!hasSound(m,ps))continue;out.push(m)}return out}
-function voice(mid,when,dur,art,vol){
- const f=440*2**((mid-2-69)/12);let len=dur;if(art==='s')len=Math.min(dur*.5,.22);
- const o1=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter(),g2=ctx.createGain();
- o1.type='sawtooth';o2.type='square';o1.frequency.value=f;o2.frequency.value=f*1.002;g2.gain.value=.25;
- lp.type='lowpass';lp.Q.value=1.2;const peak=Math.min(f*9,7000),sus=Math.min(f*5,4200);
- lp.frequency.setValueAtTime(f*1.5,when);lp.frequency.linearRampToValueAtTime(peak,when+.035);lp.frequency.exponentialRampToValueAtTime(sus,when+.18);
- const v=vol*(art==='a'?1.35:1);
- g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(v,when+.025);g.gain.linearRampToValueAtTime(v*.78,when+.12);
- g.gain.setValueAtTime(v*.78,when+Math.max(len-.05,.06));g.gain.linearRampToValueAtTime(0,when+len+.04);
- if(len>.6){const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=5.2;lg.gain.setValueAtTime(0,when);lg.gain.linearRampToValueAtTime(f*.006,when+.5);lfo.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);lfo.start(when);lfo.stop(when+len+.1)}
- o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(master);
- o1.start(when);o2.start(when);o1.stop(when+len+.1);o2.stop(when+len+.1);
-}
-function click(when,acc){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=acc?1500:1000;g.gain.setValueAtTime(acc?.35:.2,when);g.gain.exponentialRampToValueAtTime(.001,when+.05);o.connect(g);g.connect(master);o.start(when);o.stop(when+.06)}
-let schedK=0;
-function schedule(){
- const ahead=ctx.currentTime+1.2;
- while(schedK<plan.length){
-  const ms=t0+(offs+schedK)*12*eSec;if(ms>ahead)break;
-  const m=plan[schedK];
-  heard().forEach(k=>N[k].filter(n=>n.m===m).forEach(n=>voice(n.mid,ms+n.t*eSec,n.d*eSec,n.a,k===S.part?.22:.12)));
-  if(S.met)for(let b=0;b<4;b++)click(ms+b*3*eSec,b===0);
-  schedK++;
- }
- if(schedK>=plan.length&&ctx.currentTime>t0+(offs+plan.length)*12*eSec+.3){stop(true)}
-}
-async function play(){
- if(playing){pause();return}
- if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.8;const c=ctx.createDynamicsCompressor();master.connect(c);c.connect(ctx.destination)}
- try{await ctx.resume()}catch(e){}
- eSec=60/S.tempo;
- const from=pausedAt??S.start;pausedAt=null;
- plan=buildPlan(from);if(!plan.length)return;
- offs=S.cnt?1:0;t0=ctx.currentTime+.12;schedK=0;
- if(S.cnt)for(let b=0;b<4;b++)click(t0+b*3*eSec,b===0);
- playing=true;$('play').textContent='❚❚ Pausa';
- schedule();timer=setInterval(schedule,100);loop();
-}
-function halt(){clearInterval(timer);cancelAnimationFrame(raf);playing=false;$('play').textContent='▶ Reproducir';if(master){const old=master;old.gain.setTargetAtTime(0,ctx.currentTime,.02);master=ctx.createGain();master.gain.value=.8;const c=ctx.createDynamicsCompressor();master.connect(c);c.connect(ctx.destination)}}
-function pause(){const k=Math.floor((ctx.currentTime-t0)/(12*eSec))-offs;pausedAt=plan[Math.max(0,Math.min(k,plan.length-1))];halt();$('snd').textContent=`En pausa · seguirá en el compás ${pausedAt}`}
-function stop(end){halt();pausedAt=null;preview();if(end===true)$('snd').textContent='Fin · pulsa Reproducir para repetir'}
-function posNow(){const el=(ctx.currentTime-t0)/eSec-offs*12;if(el<0)return{count:true,beat:Math.floor((el+12)/3)+1};const k=Math.floor(el/12);if(k>=plan.length)return null;return{m:plan[k],t:el-k*12,k}}
-function show(n,m,list,i){
- $('meas').textContent=`Compás ${m} de 87 · Trompeta ${S.part}`;
- if(n){$('note').textContent=n.nm;$('snd').textContent=`suena ${nm(n.mid-2)}`;$('fing').textContent=n.f==='0'?'0 · al aire':n.f.split('').join(' · ');[1,2,3].forEach(v=>$('c'+v).classList.toggle('on',n.f.includes(v)))}
- else{$('note').textContent='𝄽';$('snd').textContent='silencio';$('fing').innerHTML='&nbsp;';[1,2,3].forEach(v=>$('c'+v).classList.remove('on'))}
- $('strip').innerHTML=list.slice(Math.max(i,0),Math.max(i,0)+10).map((x,j)=>`<div class="chip${j===0&&n===x?' now':''}"><b>${x.nm}</b><i>${x.f}</i></div>`).join('');
-}
-function loop(){
- const p=posNow();
- if(p&&p.count){$('meas').textContent='Cuenta…';$('note').textContent=p.beat;$('snd').textContent='prepárate';}
- else if(p){const L=N[S.part],g=(p.m-1)*12+p.t;let i=-1;for(let j=0;j<L.length;j++){const a=(L[j].m-1)*12+L[j].t;if(a<=g+1e-6)i=j;else break}
-  const cur=i>=0&&g<(L[i].m-1)*12+L[i].t+L[i].d?L[i]:null;show(cur,p.m,L,cur?i:i+1);
-  $('prog').style.width=((p.k+p.t/12)/plan.length*100)+'%'}
- raf=requestAnimationFrame(loop);
-}
-function preview(){const L=N[S.part],i=L.findIndex(n=>n.m>=S.start);show(null,S.start,L,i);$('note').textContent=L[i]?L[i].nm:'—';$('snd').textContent='Pulsa Reproducir para empezar';$('prog').style.width='0'}
-$('play').onclick=play;$('stop').onclick=()=>stop();
-$('p1').onclick=()=>{S.part='1';save();apply()};$('p2').onclick=()=>{S.part='2';save();apply()};
-$('tempo').oninput=e=>{S.tempo=+e.target.value;save();apply();if(playing){const was=pausedAt;pause();play()}};
-$('start').onchange=e=>{S.start=+e.target.value;pausedAt=null;save();if(playing){halt();play()}else apply()};
-['skip','met','cnt','both'].forEach(k=>$(k).onchange=e=>{S[k]=e.target.checked;save();apply()});
-function save(){try{localStorage.setItem('sea-tpt',JSON.stringify(S))}catch(e){}}
-try{Object.assign(S,JSON.parse(localStorage.getItem('sea-tpt')||'{}'))}catch(e){}
-window.claude?.hot?.snapshot?.(()=>S);
-const boot=d=>{if(d&&d.part)Object.assign(S,d);apply()};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+const orden=Array.from({length:87},(_,i)=>[i+1,'']);
+const DS=['1','2'].map(k=>{const M={};P[k].forEach(([m,b,d,n,f,nm,a])=>(M[m]=M[m]||[]).push([b,d,[n],[nm],f,a]));return{M,orden,tempo:180,clave:m=>m>=70?3:1,sec:SECS.map(([m,t])=>[m-1,t.replace(/c\. /,'compás ')])}});
+Reproductor({id:'siempre',titulo:'Siempre estuviste aquí',sub:'Trompetas en Si♭ 1 y 2 · 12/8 · práctica con digitación',compas:12,pulso:3,partes:['Trompeta 1','Trompeta 2'],otra:true,
+tempo:{min:90,max:240,paso:5,figura:'♪',rotulo:v=>`${v} (♩. = ${Math.round(v/3)})`},datos:p=>DS[p],
+nota:'Ritmos y notas transcritos de la partitura: si algún compás no suena como en el papel, avísame y lo corrijo. 87 compases, ♪ = 180 original. El metrónomo marca la negra con puntillo.'});
 }
 </script>
-</body></html>
+</body>
+</html>

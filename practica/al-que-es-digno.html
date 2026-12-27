@@ -5,195 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Al que es Digno · Práctica de trompeta</title>
 <meta name="claude:search" content="Reproductor de práctica para la parte de trompeta en Si bemol de Al que es Digno. Suena la melodía con una trompeta sintetizada en tono real mientras muestra la nota escrita, los pistones que se hunden y las próximas notas con su digitación. Tiene tempo, metrónomo, cuenta de entrada e inicio por sección, sobre un escenario color latón.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#17120c);--ink:light-dark(#22180c,#f3eadb);--mut:light-dark(#6d5d45,#b9a888);--brass:light-dark(#d9a93b,#8a6519);--brass2:light-dark(#f2cd6b,#b8892c);--wine:#7b1e34;--wine2:#9c2944;--card:light-dark(#fff,#221a11);--line:light-dark(#e6dcc8,#3a2e1f);--blue:light-dark(#1446b8,#8fb1ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.serif{font-family:Fraunces,Georgia,serif}
-button,select,input{font:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reproductor.css?v=2">
 </head>
 <body>
-<style>
-header{max-width:1100px;margin:0 auto;padding:20px 18px 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
-header h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:700}
-header p{margin:0;color:var(--mut);font-size:14px}
-.stage{background:linear-gradient(160deg,var(--brass2),var(--brass) 70%);color:#21160a}
-.stage .in{max-width:1100px;margin:0 auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center}
-@media(max-width:700px){.stage .in{grid-template-columns:minmax(0,1fr)}}
-.meta{display:flex;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px}
-.meta span{background:rgba(255,255,255,.45);padding:4px 10px;border-radius:99px}
-.note{font-family:Fraunces,Georgia,serif;font-size:clamp(64px,14vw,120px);line-height:1;font-weight:700;margin:10px 0 2px}
-.real{font-size:17px;font-weight:500}
-.valves{display:flex;gap:16px;justify-content:center;align-items:flex-end;padding:8px 0}
-.v{width:66px;display:flex;flex-direction:column;align-items:center}
-.v .cap{width:50px;height:18px;border-radius:9px;background:#f8efd9;border:3px solid #5a3e12;position:relative;top:0;transition:top .06s}
-.v .rod{width:12px;height:38px;background:#5a3e12;transition:height .06s}
-.v .body{width:62px;height:96px;border-radius:10px;background:linear-gradient(90deg,#9b7323,#f4d27a 45%,#a87b26);border:2px solid #5a3e12}
-.v .lbl{font-weight:700;margin-top:6px}
-.v.on .cap{background:var(--wine);border-color:#3d0c18;top:28px}.v.on .rod{height:10px}
-.fing{text-align:center;font-weight:700;font-size:20px;margin-top:4px}
-</style>
-<header><h1>Al que es Digno</h1><p>Trompeta en Si♭ · Marcos Witt ft Living · Adap. Pablo Araya R.</p></header>
-<section class="stage"><div class="in">
- <div>
-  <div class="meta"><span id="mLbl">Compás 1</span><span id="sLbl">Intro</span><span id="bLbl">tiempo 1</span></div>
-  <div class="note" id="nBig">—</div>
-  <div class="real" id="nReal">Pulsa Reproducir para empezar</div>
- </div>
- <div>
-  <div class="valves"><div class="v" id="v1"><div class="cap"></div><div class="rod"></div><div class="body"></div><div class="lbl">1</div></div><div class="v" id="v2"><div class="cap"></div><div class="rod"></div><div class="body"></div><div class="lbl">2</div></div><div class="v" id="v3"><div class="cap"></div><div class="rod"></div><div class="body"></div><div class="lbl">3</div></div></div>
-  <div class="fing" id="fBig">Pistones: —</div>
- </div>
-</div></section>
-<style>
-.wrap{max-width:1100px;margin:0 auto;padding:16px 18px 40px}
-.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
-.chip{flex:none;min-width:70px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
-.chip b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
-.chip i{font-style:normal;color:var(--blue);font-weight:700}
-.chip small{display:block;color:var(--mut);font-size:12px}
-.chip.now{border:2px solid var(--wine);background:light-dark(#fbeef1,#3a1520)}
-.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
-.prog div{height:100%;width:0;background:var(--wine)}
-.pl{display:flex;justify-content:space-between;color:var(--mut);font-size:13px}
-.ctr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:18px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.box h2{font-size:17px;margin:0 0 8px}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
-button.main{background:var(--wine);border-color:var(--wine);color:#fff;min-width:140px}
-button.main:hover{background:var(--wine2)}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-select{min-height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}
-input[type=range]{width:100%;accent-color:var(--wine);min-height:32px}
-label.t{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
-label.t input{width:20px;height:20px;accent-color:var(--wine)}
-.big{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:700}
-.note2{color:var(--mut);font-size:13px;margin-top:16px}
-</style>
-<main class="wrap">
- <div class="strip" id="strip"></div>
- <div class="prog"><div id="pBar"></div></div>
- <div class="pl"><span id="pA">Compás 1</span><span>86 compases · ♩ = 98 original</span></div>
- <div class="ctr">
-  <div class="box"><h2>Reproducción</h2><div class="btns"><button class="main" id="play">▶ Reproducir</button><button id="stop">■ Detener</button></div></div>
-  <div class="box"><h2>Tempo <span class="big" id="tVal">98</span></h2><input type="range" id="tempo" min="50" max="160" value="98" aria-label="Tempo"><div class="btns" style="margin-top:6px"><button id="tDown">−5</button><button id="tOrig">98</button><button id="tUp">+5</button></div></div>
-  <div class="box"><h2>Empezar en</h2><select id="start" aria-label="Empezar en compás"></select></div>
-  <div class="box"><h2>Opciones</h2>
-   <label class="t"><input type="checkbox" id="skip" checked> Saltar silencios largos</label>
-   <label class="t"><input type="checkbox" id="metro" checked> Metrónomo</label>
-   <label class="t"><input type="checkbox" id="count" checked> Cuenta de un compás</label>
-   <label class="t"><input type="checkbox" id="chord" checked> Acordes completos (si no, solo nota superior)</label>
-  </div>
- </div>
- <p class="note2">Ritmos y notas transcritos de la partitura (parte de Trompeta en Si♭). Suena en tono real: un tono más abajo de lo escrito. Desde el compás 70 la tonalidad sube ½ tono (escrito en Fa mayor). Si algún compás no coincide con lo que tocas, avísame y lo corrijo.</p>
-</main>
+<script src="abcjs.min.js"></script>
+<script src="reproductor.js?v=2"></script>
 <script>
 {
 const DATA=[{"m":1,"e":[{"b":2.0,"d":0.75,"n":[68],"nm":["Sol#4"],"f":["23"],"a":""},{"b":2.75,"d":0.75,"n":[69],"nm":["La4"],"f":["12"],"a":""},{"b":3.5,"d":0.25,"n":[71],"nm":["Si4"],"f":["2"],"a":""},{"b":3.75,"d":0.25,"n":[71],"nm":["Si4"],"f":["2"],"a":"g"}]},{"m":2,"e":[{"b":0.0,"d":4.0,"n":[68],"nm":["Sol#4"],"f":["23"],"a":""}]},{"m":3,"e":[]},{"m":4,"e":[{"b":0.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":0.75,"d":0.25,"n":[75],"nm":["Re#5"],"f":["2"],"a":""},{"b":1.25,"d":0.25,"n":[71],"nm":["Si4"],"f":["2"],"a":""},{"b":1.5,"d":1.0,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":2.5,"d":0.75,"n":[75],"nm":["Re#5"],"f":["2"],"a":""},{"b":3.25,"d":0.75,"n":[76],"nm":["Mi5"],"f":["0"],"a":""}]},{"m":5,"e":[{"b":0.0,"d":0.75,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":0.75,"d":3.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""}]},{"m":6,"e":[]},{"m":7,"e":[{"b":0.5,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":0.75,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":1.25,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":1.5,"d":2.5,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""}]},{"m":8,"e":[{"b":2.5,"d":0.75,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":3.25,"d":0.75,"n":[75],"nm":["Re#5"],"f":["2"],"a":""}]},{"m":9,"e":[{"b":0.0,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":0.25,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":0.5,"d":0.25,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":0.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":1.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":1.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.0,"d":0.5,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":2.5,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":2.75,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":3.25,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.5,"d":4.5,"n":[71],"nm":["Si4"],"f":["2"],"a":""}]},{"m":10,"e":[]},{"m":11,"e":[{"b":2.0,"d":0.75,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":2.75,"d":0.75,"n":[75],"nm":["Re#5"],"f":["2"],"a":""},{"b":3.5,"d":2.5,"n":[71],"nm":["Si4"],"f":["2"],"a":""}]},{"m":12,"e":[{"b":2.0,"d":0.75,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.75,"d":0.75,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.5,"d":2.5,"n":[71],"nm":["Si4"],"f":["2"],"a":""}]},{"m":13,"e":[{"b":2.5,"d":0.25,"n":[68],"nm":["Sol#4"],"f":["23"],"a":""},{"b":2.75,"d":0.25,"n":[69],"nm":["La4"],"f":["12"],"a":""},{"b":3.25,"d":4.75,"n":[76],"nm":["Mi5"],"f":["0"],"a":""}]},{"m":14,"e":[]},{"m":15,"e":[{"b":2.25,"d":0.25,"n":[69],"nm":["La4"],"f":["12"],"a":""},{"b":2.5,"d":0.25,"n":[71],"nm":["Si4"],"f":["2"],"a":""},{"b":2.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.0,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":3.25,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":3.5,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":3.75,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":""}]},{"m":16,"e":[{"b":0.25,"d":0.25,"n":[87],"nm":["Re#6"],"f":["2"],"a":""},{"b":1.0,"d":1.0,"n":[85],"nm":["Do#6"],"f":["12"],"a":""},{"b":2.25,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":2.75,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":3.5,"d":2.0,"n":[83],"nm":["Si5"],"f":["2"],"a":""}]},{"m":17,"e":[{"b":1.5,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":1.75,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":""}]},{"m":18,"e":[]},{"m":19,"e":[]},{"m":20,"e":[]},{"m":21,"e":[]},{"m":22,"e":[]},{"m":23,"e":[]},{"m":24,"e":[]},{"m":25,"e":[{"b":0.5,"d":0.5,"n":[80],"nm":["Sol#5"],"f":["23"],"a":"s"},{"b":1.25,"d":0.75,"n":[81],"nm":["La5"],"f":["12"],"a":"s"},{"b":2.0,"d":0.75,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":2.75,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":"g"},{"b":3.0,"d":1.0,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""}]},{"m":26,"e":[{"b":0.0,"d":0.75,"n":[78],"nm":["Fa#5"],"f":["2"],"a":"a"},{"b":0.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""}]},{"m":27,"e":[{"b":0.5,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":"s"},{"b":1.25,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":"s"},{"b":2.0,"d":0.5,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":2.75,"d":0.25,"n":[73],"nm":["Do#5"],"f":["12"],"a":""}]},{"m":28,"e":[]},{"m":29,"e":[{"b":2.5,"d":0.75,"n":[85],"nm":["Do#6"],"f":["12"],"a":"g"},{"b":3.25,"d":0.75,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""}]},{"m":30,"e":[{"b":0.0,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":0.5,"d":0.25,"n":[85],"nm":["Do#6"],"f":["12"],"a":""},{"b":0.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""}]},{"m":31,"e":[{"b":2.5,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":2.75,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":3.25,"d":0.75,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""}]},{"m":32,"e":[{"b":0.0,"d":0.75,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":0.75,"d":0.75,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":1.5,"d":0.5,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":2.0,"d":1.0,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":3.0,"d":0.75,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":3.75,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":"g"}]},{"m":33,"e":[{"b":0.0,"d":2.0,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":2.0,"d":2.0,"n":[83],"nm":["Si5"],"f":["2"],"a":""}]},{"m":34,"e":[{"b":0.5,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":1.25,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":2.0,"d":0.75,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""}]},{"m":35,"e":[{"b":0.5,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":1.25,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":2.0,"d":0.5,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":2.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":3.25,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":3.5,"d":0.5,"n":[73],"nm":["Do#5"],"f":["12"],"a":""}]},{"m":36,"e":[{"b":0.5,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":1.25,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":2.0,"d":0.75,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.5,"d":0.5,"n":[71],"nm":["Si4"],"f":["2"],"a":""}]},{"m":37,"e":[{"b":0.0,"d":0.75,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":0.75,"d":0.75,"n":[75],"nm":["Re#5"],"f":["2"],"a":""},{"b":1.5,"d":1.5,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.0,"d":0.5,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":3.5,"d":0.5,"n":[78],"nm":["Fa#5"],"f":["2"],"a":"g"}]},{"m":38,"e":[{"b":0.0,"d":4.0,"n":[75],"nm":["Re#5"],"f":["2"],"a":""}]},{"m":39,"e":[]},{"m":40,"e":[]},{"m":41,"e":[{"b":0.5,"d":3.5,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""}]},{"m":42,"e":[]},{"m":43,"e":[{"b":2.0,"d":0.75,"n":[66],"nm":["Fa#4"],"f":["2"],"a":""},{"b":2.75,"d":0.75,"n":[68],"nm":["Sol#4"],"f":["23"],"a":""},{"b":3.5,"d":0.5,"n":[69],"nm":["La4"],"f":["12"],"a":""}]},{"m":44,"e":[{"b":0.0,"d":4.0,"n":[71],"nm":["Si4"],"f":["2"],"a":""}]},{"m":45,"e":[{"b":0.5,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":0.75,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":1.0,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":1.25,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":1.5,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":1.75,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":2.0,"d":0.25,"n":[82],"nm":["La#5"],"f":["1"],"a":""},{"b":2.25,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":2.5,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.75,"d":1.25,"n":[85],"nm":["Do#6"],"f":["12"],"a":""}]},{"m":46,"e":[{"b":1.0,"d":0.75,"n":[85],"nm":["Do#6"],"f":["12"],"a":""},{"b":1.75,"d":0.75,"n":[83],"nm":["Si5"],"f":["2"],"a":"f"}]},{"m":47,"e":[{"b":1.0,"d":0.5,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.0,"d":0.5,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.0,"d":0.5,"n":[75],"nm":["Re#5"],"f":["2"],"a":""}]},{"m":48,"e":[{"b":0.0,"d":0.5,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":0.5,"d":0.25,"n":[75],"nm":["Re#5"],"f":["2"],"a":""},{"b":0.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""}]},{"m":49,"e":[{"b":0.0,"d":0.75,"n":[71],"nm":["Si4"],"f":["2"],"a":""},{"b":0.75,"d":0.75,"n":[76],"nm":["Mi5"],"f":["0"],"a":"s"},{"b":1.5,"d":1.5,"n":[81],"nm":["La5"],"f":["12"],"a":"a"},{"b":3.0,"d":1.0,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""}]},{"m":50,"e":[{"b":0.0,"d":0.5,"n":[80],"nm":["Sol#5"],"f":["23"],"a":"a"}]},{"m":51,"e":[{"b":1.0,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":2.0,"d":0.5,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":3.0,"d":0.5,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""}]},{"m":52,"e":[{"b":0.0,"d":0.5,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.5,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":0.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.0,"d":0.25,"n":[71],"nm":["Si4"],"f":["2"],"a":""},{"b":3.25,"d":0.25,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":3.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""}]},{"m":53,"e":[{"b":0.0,"d":0.25,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.25,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":0.5,"d":0.25,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":0.75,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":2.5,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":3.25,"d":0.5,"n":[81],"nm":["La5"],"f":["12"],"a":""}]},{"m":54,"e":[{"b":0.0,"d":0.75,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.75,"d":1.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":3.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""}]},{"m":55,"e":[{"b":0.0,"d":0.75,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.75,"d":1.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":3.0,"d":0.25,"n":[71],"nm":["Si4"],"f":["2"],"a":""},{"b":3.25,"d":0.25,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":3.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""}]},{"m":56,"e":[{"b":0.0,"d":0.75,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.75,"d":1.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":3.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""}]},{"m":57,"e":[{"b":0.0,"d":0.75,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.75,"d":1.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":2.5,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":3.25,"d":0.5,"n":[81],"nm":["La5"],"f":["12"],"a":""}]},{"m":58,"e":[{"b":0.0,"d":0.75,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.75,"d":1.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":3.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""}]},{"m":59,"e":[{"b":0.0,"d":0.75,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.75,"d":1.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":3.0,"d":0.25,"n":[71],"nm":["Si4"],"f":["2"],"a":""},{"b":3.25,"d":0.25,"n":[73],"nm":["Do#5"],"f":["12"],"a":""},{"b":3.5,"d":0.25,"n":[76],"nm":["Mi5"],"f":["0"],"a":""},{"b":3.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""}]},{"m":60,"e":[{"b":0.0,"d":0.75,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""},{"b":0.75,"d":0.25,"n":[78],"nm":["Fa#5"],"f":["2"],"a":""},{"b":1.5,"d":1.0,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":2.5,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":"g"},{"b":3.0,"d":5.0,"n":[80],"nm":["Sol#5"],"f":["23"],"a":""}]},{"m":61,"e":[]},{"m":62,"e":[]},{"m":63,"e":[]},{"m":64,"e":[]},{"m":65,"e":[]},{"m":66,"e":[]},{"m":67,"e":[{"b":1.5,"d":0.25,"n":[61],"nm":["Do#4"],"f":["123"],"a":""},{"b":1.75,"d":0.25,"n":[63],"nm":["Re#4"],"f":["23"],"a":""},{"b":2.0,"d":0.5,"n":[64],"nm":["Mi4"],"f":["12"],"a":""},{"b":2.5,"d":0.25,"n":[71],"nm":["Si4"],"f":["2"],"a":""},{"b":2.75,"d":3.25,"n":[68],"nm":["Sol#4"],"f":["23"],"a":""}]},{"m":68,"e":[{"b":2.0,"d":2.0,"n":[66],"nm":["Fa#4"],"f":["2"],"a":""}]},{"m":69,"e":[{"b":0.5,"d":0.25,"n":[70],"nm":["Sib4"],"f":["1"],"a":""},{"b":0.75,"d":0.25,"n":[75],"nm":["Re#5"],"f":["2"],"a":""},{"b":1.0,"d":0.25,"n":[79],"nm":["Sol5"],"f":["0"],"a":""},{"b":1.25,"d":0.25,"n":[72],"nm":["Do5"],"f":["0"],"a":""},{"b":1.5,"d":0.25,"n":[77],"nm":["Fa5"],"f":["1"],"a":""},{"b":1.75,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":2.0,"d":0.25,"n":[75],"nm":["Re#5"],"f":["2"],"a":""},{"b":2.25,"d":0.25,"n":[79],"nm":["Sol5"],"f":["0"],"a":""},{"b":2.5,"d":0.25,"n":[84],"nm":["Do6"],"f":["0"],"a":""},{"b":2.75,"d":0.25,"n":[85],"nm":["Do#6"],"f":["12"],"a":""},{"b":3.0,"d":1.0,"n":[85],"nm":["Do#6"],"f":["12"],"a":""}]},{"m":70,"e":[]},{"m":71,"e":[{"b":1.0,"d":0.5,"n":[84],"nm":["Do6"],"f":["0"],"a":""},{"b":1.5,"d":2.5,"n":[81],"nm":["La5"],"f":["12"],"a":""}]},{"m":72,"e":[]},{"m":73,"e":[{"b":0.0,"d":0.75,"n":[72],"nm":["Do5"],"f":["0"],"a":""},{"b":0.75,"d":0.25,"n":[79],"nm":["Sol5"],"f":["0"],"a":""},{"b":2.25,"d":0.25,"n":[84],"nm":["Do6"],"f":["0"],"a":""},{"b":3.0,"d":1.0,"n":[82],"nm":["Sib5"],"f":["1"],"a":""}]},{"m":74,"e":[{"b":0.0,"d":0.5,"n":[79],"nm":["Sol5"],"f":["0"],"a":""},{"b":0.5,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":0.75,"d":0.25,"n":[72],"nm":["Do5"],"f":["0"],"a":""}]},{"m":75,"e":[{"b":0.0,"d":0.75,"n":[82],"nm":["Sib5"],"f":["1"],"a":""},{"b":0.75,"d":0.75,"n":[84],"nm":["Do6"],"f":["0"],"a":"s"},{"b":1.5,"d":0.5,"n":[86],"nm":["Re6"],"f":["1"],"a":""},{"b":2.0,"d":2.0,"n":[86],"nm":["Re6"],"f":["1"],"a":""}]},{"m":76,"e":[{"b":2.25,"d":0.25,"n":[72],"nm":["Do5"],"f":["0"],"a":""},{"b":2.5,"d":0.25,"n":[74],"nm":["Re5"],"f":["1"],"a":""},{"b":2.75,"d":0.25,"n":[77],"nm":["Fa5"],"f":["1"],"a":""},{"b":3.25,"d":0.25,"n":[77],"nm":["Fa5"],"f":["1"],"a":""},{"b":3.5,"d":0.25,"n":[74],"nm":["Re5"],"f":["1"],"a":""}]},{"m":77,"e":[{"b":3.0,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":3.25,"d":0.25,"n":[74],"nm":["Re5"],"f":["1"],"a":""},{"b":3.5,"d":0.25,"n":[79],"nm":["Sol5"],"f":["0"],"a":""},{"b":3.75,"d":0.25,"n":[77],"nm":["Fa5"],"f":["1"],"a":"f"}]},{"m":78,"e":[{"b":2.75,"d":0.25,"n":[74],"nm":["Re5"],"f":["1"],"a":""},{"b":3.0,"d":0.25,"n":[77],"nm":["Fa5"],"f":["1"],"a":""},{"b":3.25,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":3.5,"d":0.25,"n":[82],"nm":["Sib5"],"f":["1"],"a":""},{"b":3.75,"d":0.75,"n":[84],"nm":["Do6"],"f":["0"],"a":""}]},{"m":79,"e":[{"b":2.25,"d":0.5,"n":[84],"nm":["Do6"],"f":["0"],"a":""},{"b":2.75,"d":0.5,"n":[83],"nm":["Si5"],"f":["2"],"a":""},{"b":3.25,"d":0.75,"n":[82],"nm":["Sib5"],"f":["1"],"a":""}]},{"m":80,"e":[{"b":0.0,"d":0.5,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":0.5,"d":0.25,"n":[82],"nm":["Sib5"],"f":["1"],"a":""},{"b":0.75,"d":0.25,"n":[84],"nm":["Do6"],"f":["0"],"a":""},{"b":3.75,"d":0.25,"n":[84],"nm":["Do6"],"f":["0"],"a":"g"}]},{"m":81,"e":[{"b":0.0,"d":1.0,"n":[89],"nm":["Fa6"],"f":["1"],"a":"f"}]},{"m":82,"e":[{"b":1.0,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":1.25,"d":0.25,"n":[84],"nm":["Do6"],"f":["0"],"a":""}]},{"m":83,"e":[{"b":0.25,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":0.5,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":0.75,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":1.0,"d":0.25,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":1.25,"d":0.25,"n":[79],"nm":["Sol5"],"f":["0"],"a":""},{"b":1.5,"d":0.25,"n":[77],"nm":["Fa5"],"f":["1"],"a":""},{"b":1.75,"d":0.25,"n":[77],"nm":["Fa5"],"f":["1"],"a":""}]},{"m":84,"e":[{"b":0.0,"d":0.75,"n":[77],"nm":["Fa5"],"f":["1"],"a":""},{"b":0.75,"d":0.75,"n":[72],"nm":["Do5"],"f":["0"],"a":""},{"b":1.5,"d":2.5,"n":[84],"nm":["Do6"],"f":["0"],"a":""}]},{"m":85,"e":[{"b":1.5,"d":0.5,"n":[86],"nm":["Re6"],"f":["1"],"a":""},{"b":2.0,"d":0.75,"n":[81],"nm":["La5"],"f":["12"],"a":""},{"b":2.75,"d":1.25,"n":[79],"nm":["Sol5"],"f":["0"],"a":""}]},{"m":86,"e":[{"b":0.0,"d":4.0,"n":[77],"nm":["Fa5"],"f":["1"],"a":""}]}];
 const SECT=[[1,'Intro'],[18,'Verso 1'],[26,'Coro 1'],[34,'Interludio'],[38,'Verso 2'],[46,'Coro 2'],[54,'Puente'],[62,'Verso 3'],[69,'Subida ½ tono'],[70,'Coro Final'],[76,'Outro'],[84,'Final']];
-const $=id=>document.getElementById(id);
-const secOf=m=>{let s='';for(const [a,n] of SECT)if(m>=a)s=n;return s};
-const SH=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'],FL=['Do','Reb','Re','Mib','Mi','Fa','Solb','Sol','Lab','La','Sib','Si'];
-const real=(midi,m)=>{const r=midi-2;return (m>=70?FL:SH)[r%12]+(Math.floor(r/12)-1)};
-// flatten
-const all=[];DATA.forEach(M=>M.e.forEach(e=>all.push({...e,m:M.m})));
-const firstOn={};all.forEach((e,i)=>{if(!(e.m in firstOn))firstOn[e.m]=i});
-// start options
-const st=$('start');
-st.innerHTML=SECT.filter(s=>s[0]!==69).map(([m,n])=>`<option value="${m}">${n} · compás ${m}</option>`).join('')+'<option disabled>──────</option>'+DATA.map(M=>`<option value="${M.m}">Compás ${M.m}</option>`).join('');
-let ctx,master,state='stop',plan=[],clicks=[],t0=0,timer=null,raf=null,voices=[];
-const opts=()=>({tempo:+$('tempo').value,skip:$('skip').checked,metro:$('metro').checked,count:$('count').checked,chord:$('chord').checked,start:+st.value});
-function sounding(){ // measures with any sound
-  const s=new Set();all.forEach(e=>{const a=(e.m-1)*4+e.b,b=a+e.d;for(let m=Math.floor(a/4)+1;m<=Math.ceil(b/4-1e-6);m++)s.add(m)});return s}
-const SOUND=sounding();
-function build(o){
-  // list of measures to play, mapped to timeline beats
-  const ms=[];for(let m=o.start;m<=86;m++){
-    if(o.skip&&!SOUND.has(m)){const nx=m+1;if(nx<=86&&!SOUND.has(nx))continue;if(m===86)continue}
-    ms.push(m)}
-  const pos={};ms.forEach((m,i)=>pos[m]=i*4);
-  const ev=[];all.forEach(e=>{if(e.m in pos){ev.push({...e,t:pos[e.m]+e.b})}});
-  // durations that run into skipped measures are kept as is
-  return {ms,pos,ev,len:ms.length*4};
-}
-function tone(t,dur,midi,acc,art,next,spb){
-  const f=440*Math.pow(2,(midi-2-69)/12);
-  const o1=ctx.createOscillator(),o2=ctx.createOscillator(),g2=ctx.createGain(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
-  o1.type='sawtooth';o2.type='square';g2.gain.value=.22;
-  o1.frequency.setValueAtTime(f,t);o2.frequency.setValueAtTime(f,t);
-  lp.type='lowpass';lp.Q.value=1.2;
-  let len=dur*spb;if(art.includes('s'))len=Math.min(len*.5,.22);else len=Math.max(.06,len*.93);
-  const pk=(art.includes('a')?.34:.24)*acc;
-  lp.frequency.setValueAtTime(f*1.5,t);lp.frequency.linearRampToValueAtTime(Math.min(f*9,12000),t+.03);lp.frequency.exponentialRampToValueAtTime(Math.min(f*3.6,9000),t+.25);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.025);g.gain.exponentialRampToValueAtTime(pk*.62,t+.18);
-  if(len>.6){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=5.3;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+.5);l.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);l.start(t);l.stop(t+len+.1)}
-  if(art.includes('g')&&next){const nf=440*Math.pow(2,(next-2-69)/12);const a=t+len*.6;for(const o of[o1,o2]){o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(nf,t+len)}}
-  if(art.includes('f')){const a=t+len*.55;for(const o of[o1,o2]){o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(f*.7,t+len+.12)}g.gain.setValueAtTime(pk*.6,a);g.gain.linearRampToValueAtTime(0.0001,t+len+.12)}
-  else{g.gain.setValueAtTime(pk*.6,t+Math.max(.03,len-.05));g.gain.linearRampToValueAtTime(0.0001,t+len+.04)}
-  o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(master);
-  o1.start(t);o2.start(t);o1.stop(t+len+.2);o2.stop(t+len+.2);voices.push(o1,o2);
-}
-function click(t,acc){const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=acc?1760:1180;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(acc?.18:.1,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06);voices.push(o)}
-let P,spb,lead,idxS,beatS;
-function startPlay(){
-  const o=opts();if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination)}
-  ctx.resume();lastI=-2;P=build(o);spb=60/o.tempo;lead=o.count?4:0;t0=ctx.currentTime+.15+lead*spb;idxS=0;beatS=-lead;
-  state='play';$('play').textContent='❚❚ Pausa';timer=setInterval(sched,25);sched();loop();
-}
-function sched(){
-  const o=opts(),ahead=ctx.currentTime+.15;
-  while(beatS<P.len&&t0+beatS*spb<ahead){if(o.metro||beatS<0)click(t0+beatS*spb,((beatS%4)+4)%4===0);beatS++}
-  while(idxS<P.ev.length&&t0+P.ev[idxS].t*spb<ahead){const e=P.ev[idxS],nx=P.ev[idxS+1];const ns=o.chord?e.n:[e.n[0]];ns.forEach((n,k)=>tone(t0+e.t*spb,e.d,n,k?.55:1,e.a,nx&&nx.n[0],spb));idxS++}
-  if(ctx.currentTime>t0+P.len*spb+.3)stopPlay(true);
-}
-let pausedAt=null;
-function pause(){ // pause = stop and remember measure
-  const b=(ctx.currentTime-t0)/spb;let m=P.ms[Math.max(0,Math.floor(b/4))]||P.ms[0];pausedAt=m;stopPlay(false);st.value=m;
-  $('nReal').textContent='En pausa en el compás '+m+' · Reproducir sigue desde ahí'}
-function stopPlay(reset){
-  clearInterval(timer);cancelAnimationFrame(raf);voices.forEach(v=>{try{v.stop()}catch(e){}});voices=[];state='stop';$('play').textContent='▶ Reproducir';setV('');
-  if(reset){$('nBig').textContent='—';$('nReal').textContent='Listo';}
-}
-function setV(f){['1','2','3'].forEach(k=>$('v'+k).classList.toggle('on',f.includes(k)))}
-let lastI=-2,lastOn=null;
-function loop(){
-  if(state!=='play')return;
-  const b=(ctx.currentTime-t0)/spb;
-  if(b<0){$('nBig').textContent=String(Math.ceil(-b));$('nReal').textContent='Cuenta de entrada…';$('mLbl').textContent='Compás '+P.ms[0]}
-  else{
-    const mi=Math.min(P.ms.length-1,Math.floor(b/4)),m=P.ms[mi];
-    $('mLbl').textContent='Compás '+m;$('sLbl').textContent=secOf(m);$('bLbl').textContent='tiempo '+(Math.floor(b%4)+1);
-    $('pBar').style.width=Math.min(100,(m-1)/85*100)+'%';$('pA').textContent='Compás '+m;
-    let i=-1;for(let k=0;k<P.ev.length;k++){if(P.ev[k].t<=b+1e-3)i=k;else break}
-    const e=P.ev[i],on=e&&b<e.t+e.d;
-    if(i!==lastI||on!==lastOn){
-      if(on){$('nBig').textContent=e.nm[0];$('nReal').textContent='suena '+e.n.map(n=>real(n,e.m)).join(' + ');$('fBig').textContent='Pistones: '+(e.f[0]==='0'?'0 (al aire)':e.f[0].split('').join('-'));setV(e.f[0]==='0'?'':e.f[0])}
-      else{setV('');$('nReal').textContent='silencio'}
-      if(i!==lastI)strip(i);lastI=i;lastOn=on;
-    }
-  }
-  raf=requestAnimationFrame(loop);
-}
-function strip(i){const s=Math.max(0,i);$('strip').innerHTML=P.ev.slice(s,s+10).map((e,k)=>`<div class="chip${k===0&&i>=0?' now':''}"><small>c. ${e.m}</small><b>${e.nm[0]}</b><i>${e.f[0]}</i></div>`).join('')}
-function preview(){const o=opts();P=build(o);strip(0);const m=o.start;$('mLbl').textContent='Compás '+m;$('sLbl').textContent=secOf(m)}
-$('play').onclick=()=>{state==='play'?pause():startPlay()};
-$('stop').onclick=()=>{if(state==='play')stopPlay(true);st.value=1;preview()};
-const T=$('tempo');const tv=()=>{$('tVal').textContent=T.value;if(state==='play'){pause();startPlay()}};
-T.oninput=()=>{$('tVal').textContent=T.value};T.onchange=tv;
-$('tDown').onclick=()=>{T.value=+T.value-5;tv()};$('tUp').onclick=()=>{T.value=+T.value+5;tv()};$('tOrig').onclick=()=>{T.value=98;tv()};
-st.onchange=()=>{if(state==='play'){stopPlay(false);startPlay()}else preview()};
-['skip','chord'].forEach(id=>$(id).onchange=()=>{if(state!=='play')preview()});
-addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SELECT'){e.preventDefault();$('play').click()}});
-const snap=()=>({...opts()});
-const boot=d=>{if(d&&d.tempo){T.value=d.tempo;$('tVal').textContent=d.tempo;st.value=d.start;['skip','metro','count','chord'].forEach(k=>$(k).checked=d[k])}preview()};
-window.claude?.hot?.snapshot?.(snap);
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+const sec=m=>SECT.filter(x=>x[0]<=m).pop()[1];
+const M={};DATA.forEach(x=>M[x.m]=x.e.map(e=>[e.b,e.d,e.n,e.nm,e.f[0],e.a]));
+const D={M,orden:DATA.map(x=>[x.m,sec(x.m)]),tempo:98,clave:m=>m>=70?-1:4,sec:SECT.map(([m,t])=>[m-1,`Compás ${m} · ${t}`])};
+Reproductor({id:'digno',titulo:'Al que es Digno',sub:'Trompeta en Si♭ · Marcos Witt ft Living · Adap. Pablo Araya R. · práctica con digitación',tempo:{},datos:()=>D,
+nota:'Ritmos y notas transcritos de la partitura: si algún compás no suena como en el papel, avísame y lo corrijo. 86 compases, ♩ = 98 original. Desde el compás 70 la tonalidad sube ½ tono (escrito en Fa mayor).'});
 }
 </script>
 </body>
