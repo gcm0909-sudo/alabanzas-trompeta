@@ -1,5 +1,7 @@
 // Versión pública: solo reproductores, sin partituras.
 var SIN_PARTITURAS=true;
+// Página privada con las partituras (pide iniciar sesión y tener acceso).
+var PARTITURAS_URL='https://claude.ai/artifact/T3CWxSnLaXmAYaCW3EWdTZ';
 // Para sumar una alabanza: guarda su reproductor en practica/ y agrega una línea.
 const CANCIONES=[
  {id:'a-solas-con-el-maestro',titulo:'A solas con el maestro',instrumento:'Alabanza',detalle:'Trompeta en Si♭ 1 · Arr. Felipe Castro V.',practica:'a-solas-con-el-maestro.html'},
