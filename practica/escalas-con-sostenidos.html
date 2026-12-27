@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escalas con sostenidos · Trompeta</title>
+<meta name="claude:search" content="Reproductor de práctica de escalas para trompeta en Si bemol: escala cromática y escalas mayores con sostenidos, primera y segunda octava. Muestra la nota escrita en grande, el sonido real, los tres pistones hundidos y la digitación de cada nota, con tempo, metrónomo, cuenta inicial y repetición. Escenario dorado latón con botón vino.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#17130c);--ink:light-dark(#22190b,#f3ead6);--mut:light-dark(#6d5f45,#b5a684);--brass:light-dark(#d9a93a,#8a6416);--brass2:light-dark(#f1cd6e,#b8891f);--wine:#7d1d33;--blue:light-dark(#1546c8,#8fb0ff);--card:light-dark(#fff,#221c12);--line:light-dark(#e6dcc6,#3a3020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:Fraunces,Georgia,serif}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{max-width:1100px;margin:auto;padding:20px 16px 8px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 4px}
+header p{margin:0;color:var(--mut)}
+.stage{background:linear-gradient(160deg,var(--brass2),var(--brass));color:#22190b;padding:22px 16px 26px;margin-top:14px}
+.wrap{max-width:1100px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
+#ttl{font-weight:600;font-size:18px}#inf{font-size:14px;opacity:.8}
+.main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:16px}
+@media(max-width:640px){.main{grid-template-columns:minmax(0,1fr)}}
+.note{text-align:center}
+.big{font-size:clamp(64px,14vw,120px);font-weight:700;line-height:1}
+#snd{font-size:17px;margin-top:6px}
+#fg{font-size:22px;font-weight:700;margin-top:4px;color:#0f2f8c}
+.valves{display:flex;justify-content:center;gap:clamp(14px,4vw,30px)}
+.v{width:56px;text-align:center;font-weight:600}
+.v .cap{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7dc,#c9c2b0 60%,#8d8574);border:3px solid #5b4a24;box-shadow:0 10px 0 #5b4a24;transition:transform .06s,box-shadow .06s;margin-bottom:16px}
+.v .stem{width:14px;height:50px;margin:-16px auto 0;background:#5b4a24;border-radius:3px}
+.v.on .cap{transform:translateY(10px);box-shadow:0 0 0 #5b4a24;background:radial-gradient(circle at 35% 30%,#ffe7ef,#c04a63 60%,var(--wine))}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;margin-top:16px;scroll-behavior:smooth}
+.strip button{flex:none;border:0;border-radius:10px;background:#fff8e4cc;color:#22190b;padding:6px 9px;text-align:center;cursor:pointer;min-width:52px;min-height:44px}
+.strip b{display:block;font-size:14px}.strip span{font-size:13px;font-weight:700;color:#1546c8}
+.strip button.cur{background:var(--wine);color:#fff}.strip button.cur span{color:#ffd6e0}
+.prog{height:6px;background:#0002;border-radius:3px;margin-top:10px}.prog i{display:block;height:100%;width:0;background:var(--wine);border-radius:3px}
+</style>
+<header><h1>Escalas con sostenidos</h1><p>Trompeta en Si♭ · notas escritas, suena un tono más abajo · digitación en azul</p></header>
+<section class="stage"><div class="wrap">
+<div class="top"><div id="ttl"></div><div id="inf"></div></div>
+<div class="main">
+<div class="note"><div class="big" id="nt">Do4</div><div id="snd">suena Si♭3</div><div id="fg">0</div></div>
+<div class="valves"><div class="v" id="v1"><div class="cap"></div><div class="stem"></div>1</div><div class="v" id="v2"><div class="cap"></div><div class="stem"></div>2</div><div class="v" id="v3"><div class="cap"></div><div class="stem"></div>3</div></div>
+</div>
+<div class="strip" id="strip"></div>
+<div class="prog"><i id="pg"></i></div>
+</div></section>
+<style>
+.ctl{max-width:1100px;margin:auto;padding:18px 16px 40px;display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:0 20px;min-height:48px;font-weight:600;cursor:pointer;background:var(--card);border:1px solid var(--line)}
+.btn.pri{background:var(--wine);color:#fff;border-color:var(--wine);min-width:150px}
+select{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px;max-width:100%}
+label.ck{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--wine)}
+.tp{display:flex;align-items:center;gap:10px;flex:1 1 260px}input[type=range]{flex:1;accent-color:var(--wine);height:44px}
+#bpm{font-weight:700;width:5ch}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tips{color:var(--mut);font-size:14px;margin:0}
+</style>
+<section class="ctl">
+<div class="row"><select id="ex" aria-label="Escala"></select>
+<button class="btn" id="prev">◀ Anterior</button><button class="btn" id="next">Siguiente ▶</button></div>
+<div class="row"><button class="btn pri" id="play">▶ Reproducir</button><button class="btn" id="stop">■ Detener</button>
+<div class="tp"><span>Tempo</span><input type="range" id="tempo" min="40" max="160" value="80"><span id="bpm">80</span></div></div>
+<div class="row"><label class="ck"><input type="checkbox" id="met" checked>Metrónomo</label><label class="ck"><input type="checkbox" id="cnt" checked>Cuenta de un compás</label><label class="ck"><input type="checkbox" id="loop">Repetir</label><label class="ck"><input type="checkbox" id="mel" checked>Sonar melodía</label></div>
+<p class="tips">Toca cualquier nota de la tira para empezar desde ella. Apaga “Sonar melodía” para tocar tú solo con el metrónomo. Avanza de la primera a la segunda octava solo cuando la primera salga limpia a 80.</p>
+</section>
+<script>
+{
+const EX=[{"title": "Escala cromática — Octava 1 · Do4 → Do5", "part": "I", "info": "Todos los semitonos, escritos con sostenidos", "notes": [[60, "Do4", "0", 1], [61, "Do♯4", "123", 1], [62, "Re4", "13", 1], [63, "Re♯4", "23", 1], [64, "Mi4", "12", 1], [65, "Fa4", "1", 1], [66, "Fa♯4", "2", 1], [67, "Sol4", "0", 1], [68, "Sol♯4", "23", 1], [69, "La4", "12", 1], [70, "La♯4", "1", 1], [71, "Si4", "2", 1], [72, "Do5", "0", 1], [71, "Si4", "2", 1], [70, "La♯4", "1", 1], [69, "La4", "12", 1], [68, "Sol♯4", "23", 1], [67, "Sol4", "0", 1], [66, "Fa♯4", "2", 1], [65, "Fa4", "1", 1], [64, "Mi4", "12", 1], [63, "Re♯4", "23", 1], [62, "Re4", "13", 1], [61, "Do♯4", "123", 1], [60, "Do4", "0", 4]]}, {"title": "Escala cromática — Octava 2 · Do5 → Do6", "part": "I", "info": "Todos los semitonos, escritos con sostenidos", "notes": [[72, "Do5", "0", 1], [73, "Do♯5", "12", 1], [74, "Re5", "1", 1], [75, "Re♯5", "2", 1], [76, "Mi5", "0", 1], [77, "Fa5", "1", 1], [78, "Fa♯5", "2", 1], [79, "Sol5", "0", 1], [80, "Sol♯5", "23", 1], [81, "La5", "12", 1], [82, "La♯5", "1", 1], [83, "Si5", "2", 1], [84, "Do6", "0", 1], [83, "Si5", "2", 1], [82, "La♯5", "1", 1], [81, "La5", "12", 1], [80, "Sol♯5", "23", 1], [79, "Sol5", "0", 1], [78, "Fa♯5", "2", 1], [77, "Fa5", "1", 1], [76, "Mi5", "0", 1], [75, "Re♯5", "2", 1], [74, "Re5", "1", 1], [73, "Do♯5", "12", 1], [72, "Do5", "0", 4]]}, {"title": "Escala cromática — Extensión · Do6 → Sol6", "part": "I", "info": "Todos los semitonos, escritos con sostenidos", "notes": [[84, "Do6", "0", 1], [85, "Do♯6", "12", 1], [86, "Re6", "1", 1], [87, "Re♯6", "2", 1], [88, "Mi6", "0", 1], [89, "Fa6", "1", 1], [90, "Fa♯6", "2", 1], [91, "Sol6", "0", 1], [90, "Fa♯6", "2", 1], [89, "Fa6", "1", 1], [88, "Mi6", "0", 1], [87, "Re♯6", "2", 1], [86, "Re6", "1", 1], [85, "Do♯6", "12", 1], [84, "Do6", "0", 2]]}, {"title": "Do mayor — Octava 1 · Do4 → Do5", "part": "II", "info": "Sin sostenidos", "notes": [[60, "Do4", "0", 1], [62, "Re4", "13", 1], [64, "Mi4", "12", 1], [65, "Fa4", "1", 1], [67, "Sol4", "0", 1], [69, "La4", "12", 1], [71, "Si4", "2", 1], [72, "Do5", "0", 1], [71, "Si4", "2", 1], [69, "La4", "12", 1], [67, "Sol4", "0", 1], [65, "Fa4", "1", 1], [64, "Mi4", "12", 1], [62, "Re4", "13", 1], [60, "Do4", "0", 2]]}, {"title": "Sol mayor — Octava 1 · Sol4 → Sol5", "part": "II", "info": "1 sostenido: Fa♯", "notes": [[67, "Sol4", "0", 1], [69, "La4", "12", 1], [71, "Si4", "2", 1], [72, "Do5", "0", 1], [74, "Re5", "1", 1], [76, "Mi5", "0", 1], [78, "Fa♯5", "2", 1], [79, "Sol5", "0", 1], [78, "Fa♯5", "2", 1], [76, "Mi5", "0", 1], [74, "Re5", "1", 1], [72, "Do5", "0", 1], [71, "Si4", "2", 1], [69, "La4", "12", 1], [67, "Sol4", "0", 2]]}, {"title": "Re mayor — Octava 1 · Re4 → Re5", "part": "II", "info": "2 sostenidos: Fa♯, Do♯", "notes": [[62, "Re4", "13", 1], [64, "Mi4", "12", 1], [66, "Fa♯4", "2", 1], [67, "Sol4", "0", 1], [69, "La4", "12", 1], [71, "Si4", "2", 1], [73, "Do♯5", "12", 1], [74, "Re5", "1", 1], [73, "Do♯5", "12", 1], [71, "Si4", "2", 1], [69, "La4", "12", 1], [67, "Sol4", "0", 1], [66, "Fa♯4", "2", 1], [64, "Mi4", "12", 1], [62, "Re4", "13", 2]]}, {"title": "La mayor — Octava 1 · La4 → La5", "part": "II", "info": "3 sostenidos: Fa♯, Do♯, Sol♯", "notes": [[69, "La4", "12", 1], [71, "Si4", "2", 1], [73, "Do♯5", "12", 1], [74, "Re5", "1", 1], [76, "Mi5", "0", 1], [78, "Fa♯5", "2", 1], [80, "Sol♯5", "23", 1], [81, "La5", "12", 1], [80, "Sol♯5", "23", 1], [78, "Fa♯5", "2", 1], [76, "Mi5", "0", 1], [74, "Re5", "1", 1], [73, "Do♯5", "12", 1], [71, "Si4", "2", 1], [69, "La4", "12", 2]]}, {"title": "Mi mayor — Octava 1 · Mi4 → Mi5", "part": "II", "info": "4 sostenidos: Fa♯, Do♯, Sol♯, Re♯", "notes": [[64, "Mi4", "12", 1], [66, "Fa♯4", "2", 1], [68, "Sol♯4", "23", 1], [69, "La4", "12", 1], [71, "Si4", "2", 1], [73, "Do♯5", "12", 1], [75, "Re♯5", "2", 1], [76, "Mi5", "0", 1], [75, "Re♯5", "2", 1], [73, "Do♯5", "12", 1], [71, "Si4", "2", 1], [69, "La4", "12", 1], [68, "Sol♯4", "23", 1], [66, "Fa♯4", "2", 1], [64, "Mi4", "12", 2]]}, {"title": "Si mayor — Octava 1 · Si4 → Si5", "part": "II", "info": "5 sostenidos: Fa♯, Do♯, Sol♯, Re♯, La♯", "notes": [[71, "Si4", "2", 1], [73, "Do♯5", "12", 1], [75, "Re♯5", "2", 1], [76, "Mi5", "0", 1], [78, "Fa♯5", "2", 1], [80, "Sol♯5", "23", 1], [82, "La♯5", "1", 1], [83, "Si5", "2", 1], [82, "La♯5", "1", 1], [80, "Sol♯5", "23", 1], [78, "Fa♯5", "2", 1], [76, "Mi5", "0", 1], [75, "Re♯5", "2", 1], [73, "Do♯5", "12", 1], [71, "Si4", "2", 2]]}, {"title": "Fa♯ mayor — Octava 1 · Fa♯4 → Fa♯5", "part": "II", "info": "6 sostenidos: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯", "notes": [[66, "Fa♯4", "2", 1], [68, "Sol♯4", "23", 1], [70, "La♯4", "1", 1], [71, "Si4", "2", 1], [73, "Do♯5", "12", 1], [75, "Re♯5", "2", 1], [77, "Mi♯5", "1", 1], [78, "Fa♯5", "2", 1], [77, "Mi♯5", "1", 1], [75, "Re♯5", "2", 1], [73, "Do♯5", "12", 1], [71, "Si4", "2", 1], [70, "La♯4", "1", 1], [68, "Sol♯4", "23", 1], [66, "Fa♯4", "2", 2]]}, {"title": "Do♯ mayor — Octava 1 · Do♯4 → Do♯5", "part": "II", "info": "7 sostenidos: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯, Si♯", "notes": [[61, "Do♯4", "123", 1], [63, "Re♯4", "23", 1], [65, "Mi♯4", "1", 1], [66, "Fa♯4", "2", 1], [68, "Sol♯4", "23", 1], [70, "La♯4", "1", 1], [72, "Si♯4", "0", 1], [73, "Do♯5", "12", 1], [72, "Si♯4", "0", 1], [70, "La♯4", "1", 1], [68, "Sol♯4", "23", 1], [66, "Fa♯4", "2", 1], [65, "Mi♯4", "1", 1], [63, "Re♯4", "23", 1], [61, "Do♯4", "123", 2]]}, {"title": "Do mayor — Octava 2 · Do5 → Do6", "part": "III", "info": "Sin sostenidos", "notes": [[72, "Do5", "0", 1], [74, "Re5", "1", 1], [76, "Mi5", "0", 1], [77, "Fa5", "1", 1], [79, "Sol5", "0", 1], [81, "La5", "12", 1], [83, "Si5", "2", 1], [84, "Do6", "0", 1], [83, "Si5", "2", 1], [81, "La5", "12", 1], [79, "Sol5", "0", 1], [77, "Fa5", "1", 1], [76, "Mi5", "0", 1], [74, "Re5", "1", 1], [72, "Do5", "0", 2]]}, {"title": "Sol mayor — Octava 2 · Sol5 → Sol6", "part": "III", "info": "1 sostenido: Fa♯", "notes": [[79, "Sol5", "0", 1], [81, "La5", "12", 1], [83, "Si5", "2", 1], [84, "Do6", "0", 1], [86, "Re6", "1", 1], [88, "Mi6", "0", 1], [90, "Fa♯6", "2", 1], [91, "Sol6", "0", 1], [90, "Fa♯6", "2", 1], [88, "Mi6", "0", 1], [86, "Re6", "1", 1], [84, "Do6", "0", 1], [83, "Si5", "2", 1], [81, "La5", "12", 1], [79, "Sol5", "0", 2]]}, {"title": "Re mayor — Octava 2 · Re5 → Re6", "part": "III", "info": "2 sostenidos: Fa♯, Do♯", "notes": [[74, "Re5", "1", 1], [76, "Mi5", "0", 1], [78, "Fa♯5", "2", 1], [79, "Sol5", "0", 1], [81, "La5", "12", 1], [83, "Si5", "2", 1], [85, "Do♯6", "12", 1], [86, "Re6", "1", 1], [85, "Do♯6", "12", 1], [83, "Si5", "2", 1], [81, "La5", "12", 1], [79, "Sol5", "0", 1], [78, "Fa♯5", "2", 1], [76, "Mi5", "0", 1], [74, "Re5", "1", 2]]}, {"title": "Mi mayor — Octava 2 · Mi5 → Mi6", "part": "III", "info": "4 sostenidos: Fa♯, Do♯, Sol♯, Re♯", "notes": [[76, "Mi5", "0", 1], [78, "Fa♯5", "2", 1], [80, "Sol♯5", "23", 1], [81, "La5", "12", 1], [83, "Si5", "2", 1], [85, "Do♯6", "12", 1], [87, "Re♯6", "2", 1], [88, "Mi6", "0", 1], [87, "Re♯6", "2", 1], [85, "Do♯6", "12", 1], [83, "Si5", "2", 1], [81, "La5", "12", 1], [80, "Sol♯5", "23", 1], [78, "Fa♯5", "2", 1], [76, "Mi5", "0", 2]]}, {"title": "Fa♯ mayor — Octava 2 · Fa♯5 → Fa♯6", "part": "III", "info": "6 sostenidos: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯", "notes": [[78, "Fa♯5", "2", 1], [80, "Sol♯5", "23", 1], [82, "La♯5", "1", 1], [83, "Si5", "2", 1], [85, "Do♯6", "12", 1], [87, "Re♯6", "2", 1], [89, "Mi♯6", "1", 1], [90, "Fa♯6", "2", 1], [89, "Mi♯6", "1", 1], [87, "Re♯6", "2", 1], [85, "Do♯6", "12", 1], [83, "Si5", "2", 1], [82, "La♯5", "1", 1], [80, "Sol♯5", "23", 1], [78, "Fa♯5", "2", 2]]}, {"title": "Do♯ mayor — Octava 2 · Do♯5 → Do♯6", "part": "III", "info": "7 sostenidos: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯, Si♯", "notes": [[73, "Do♯5", "12", 1], [75, "Re♯5", "2", 1], [77, "Mi♯5", "1", 1], [78, "Fa♯5", "2", 1], [80, "Sol♯5", "23", 1], [82, "La♯5", "1", 1], [84, "Si♯5", "0", 1], [85, "Do♯6", "12", 1], [84, "Si♯5", "0", 1], [82, "La♯5", "1", 1], [80, "Sol♯5", "23", 1], [78, "Fa♯5", "2", 1], [77, "Mi♯5", "1", 1], [75, "Re♯5", "2", 1], [73, "Do♯5", "12", 2]]}];
+const PC=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];
+const real=m=>{const r=m-2;return PC[r%12].replace('La♯','Si♭').replace('Re♯','Mi♭')+(Math.floor(r/12)-1)};
+const $=i=>document.getElementById(i);
+const parts={I:'Cromática',II:'Mayores · 1ª octava',III:'Mayores · 2ª octava'};
+let cur=0,ac=null,playing=false,timer=null,ev=[],idx=0,startAt=0,from=0,raf=0;
+$('ex').innerHTML=Object.keys(parts).map(p=>'<optgroup label="'+parts[p]+'">'+EX.map((e,i)=>e.part===p?'<option value="'+i+'">'+e.title+'</option>':'').join('')+'</optgroup>').join('');
+function show(){const e=EX[cur];$('ex').value=cur;$('ttl').textContent=e.title;$('inf').textContent=e.info;
+ $('strip').innerHTML=e.notes.map((n,i)=>'<button data-i="'+i+'"><b>'+n[1]+'</b><span>'+n[2]+'</span></button>').join('');setNote(0,false)}
+function setNote(i,mark=true){const n=EX[cur].notes[i];if(!n)return;$('nt').textContent=n[1];$('snd').textContent='suena '+real(n[0]);$('fg').textContent='Pistones: '+(n[2]==='0'?'al aire':n[2].split('').join(' – '));
+ for(const v of[1,2,3])$('v'+v).classList.toggle('on',n[2].includes(v));
+ document.querySelectorAll('#strip button').forEach((b,j)=>b.classList.toggle('cur',mark&&j===i));
+ const b=$('strip').children[i];if(b&&mark)b.scrollIntoView({block:'nearest',inline:'center'});
+ $('pg').style.width=(100*(i+1)/EX[cur].notes.length)+'%'}
+function tone(m,t,dur){const f=440*2**((m-2-69)/12),o1=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),lp=ac.createBiquadFilter(),g2=ac.createGain();
+ o1.type='sawtooth';o2.type='square';o1.frequency.value=f;o2.frequency.value=f;g2.gain.value=.25;
+ lp.type='lowpass';lp.Q.value=2;lp.frequency.setValueAtTime(f*1.5,t);lp.frequency.linearRampToValueAtTime(f*7,t+.05);lp.frequency.exponentialRampToValueAtTime(f*3.5,t+.25);
+ const end=t+dur*.92;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.03);g.gain.linearRampToValueAtTime(.16,t+.15);g.gain.setValueAtTime(.16,end-.04);g.gain.linearRampToValueAtTime(0,end);
+ if(dur>.9){const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+.5);lfo.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);lfo.start(t);lfo.stop(end)}
+ o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(ac.destination);o1.start(t);o2.start(t);o1.stop(end+.02);o2.stop(end+.02)}
+function click(t,acc){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=acc?1600:1000;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.06)}
+function play(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+ const bpm=+$('tempo').value,q=60/bpm,notes=EX[cur].notes;let t=ac.currentTime+.15;ev=[];
+ if($('cnt').checked){for(let b=0;b<4;b++)click(t+b*q,b===0);t+=4*q}
+ let beat=0;for(let i=from;i<notes.length;i++){ev.push([t,i]);if($('mel').checked)tone(notes[i][0],t,notes[i][3]*q);
+  if($('met').checked)for(let b=0;b<notes[i][3];b++)click(t+b*q,(beat+b)%4===0);beat+=notes[i][3];t+=notes[i][3]*q}
+ startAt=t;idx=0;playing=true;$('play').textContent='❚❚ Pausa';loopUI()}
+function loopUI(){if(!playing)return;const now=ac.currentTime;while(idx<ev.length&&ev[idx][0]<=now){setNote(ev[idx][1]);idx++}
+ if(now>=startAt){if($('loop').checked){from=0;play();return}stop(true);return}raf=requestAnimationFrame(loopUI)}
+function stop(keep){playing=false;cancelAnimationFrame(raf);if(ac){ac.close();ac=null}$('play').textContent='▶ Reproducir';if(!keep){from=0;setNote(0,false)}else from=0}
+function pause(){const last=idx>0?ev[idx-1][1]:from;playing=false;cancelAnimationFrame(raf);if(ac){ac.close();ac=null}from=last;$('play').textContent='▶ Reproducir'}
+$('play').onclick=()=>playing?pause():play();$('stop').onclick=()=>stop(false);
+$('tempo').oninput=e=>$('bpm').textContent=e.target.value;
+$('ex').onchange=e=>{stop(false);cur=+e.target.value;show()};
+$('prev').onclick=()=>{stop(false);cur=(cur+EX.length-1)%EX.length;show()};$('next').onclick=()=>{stop(false);cur=(cur+1)%EX.length;show()};
+$('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;const was=playing;if(playing)pause();from=i;setNote(i);if(was)play()};
+try{const s=JSON.parse(localStorage.getItem('esc-tp')||'{}');if(s.cur!=null)cur=s.cur;if(s.bpm){$('tempo').value=s.bpm;$('bpm').textContent=s.bpm}}catch(e){}
+addEventListener('pagehide',()=>{try{localStorage.setItem('esc-tp',JSON.stringify({cur,bpm:$('tempo').value}))}catch(e){}});
+show();
+}
+</script></body></html>

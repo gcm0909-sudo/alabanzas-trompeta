@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A solas con el maestro · Trompeta 1</title>
+<meta name="claude:search" content="Reproductor de práctica para trompeta en Si bemol de un arreglo coral. Toca la parte con sonido de trompeta sintetizado en tono real, muestra la nota escrita, los pistones que se hunden y las próximas notas con su digitación. Tiene tempo, metrónomo, cuenta previa e inicio por compás, sobre un escenario color latón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ee,#14100a);--ink:light-dark(#22180c,#f4ead6);--mut:light-dark(#6d5c44,#b9a888);--brass:light-dark(#d9a93c,#8a6514);--brass2:light-dark(#f0cf72,#b48a2a);--wine:#7d1631;--card:light-dark(#fffdf7,#1f1910);--line:light-dark(#e6dcc6,#3a2f1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,.big{font-family:Fraunces,Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1100px;margin:auto;padding:20px 16px 8px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0}
+header p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.stage{background:linear-gradient(160deg,var(--brass2),var(--brass));color:#1d1406}
+.wrap{max-width:1100px;margin:auto;padding:18px 16px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin:14px 0}
+@media(max-width:620px){.main{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(64px,16vw,120px);font-weight:800;line-height:1}
+.snd{font-size:17px;margin-top:6px}
+.valves{display:flex;gap:18px;justify-content:center}
+.v{width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
+.cap{width:52px;height:52px;border-radius:50%;background:#fff7e0;border:3px solid #5a3f0c;box-shadow:0 10px 0 #5a3f0c;transition:transform .06s,box-shadow .06s}
+.v.on .cap{transform:translateY(9px);box-shadow:0 1px 0 #5a3f0c;background:var(--wine);border-color:#3e0817}
+.tube{width:40px;height:60px;background:#b98a26;border:3px solid #5a3f0c;border-radius:6px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.chip{flex:none;background:#fff7e0cc;border-radius:10px;padding:6px 10px;text-align:center;min-width:56px}
+.chip b{display:block;font-size:16px}.chip span{font-size:13px;color:#5a3f0c}
+.chip:first-child{background:#fff;outline:3px solid var(--wine)}
+.bar{height:8px;background:#5a3f0c33;border-radius:4px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--wine)}
+</style>
+<header>
+<h1>A solas con el maestro</h1>
+<p>Trompeta en Si♭ 1 · Arr. Felipe Castro V. · práctica con digitación</p>
+</header>
+<section class="stage">
+<div class="wrap">
+<div class="top"><span id="ms">Compás —</span><span id="ps">Listo</span></div>
+<div class="main">
+<div><div class="big" id="nt">—</div><div class="snd" id="sd">Pulsa Reproducir</div></div>
+<div class="valves"><div class="v" id="v1"><div class="cap"></div><div class="tube"></div>1</div><div class="v" id="v2"><div class="cap"></div><div class="tube"></div>2</div><div class="v" id="v3"><div class="cap"></div><div class="tube"></div>3</div></div>
+</div>
+<div class="strip" id="st"></div>
+<div class="bar"><i id="pb"></i></div>
+</div>
+</section>
+<style>
+.ctl{max-width:1100px;margin:auto;padding:18px 16px 30px;display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--wine);border-color:var(--wine);color:#fff;min-width:150px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+label{display:flex;gap:8px;align-items:center;font-size:15px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=range]{width:200px;accent-color:var(--wine)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--wine)}
+.note{font-size:13px;color:var(--mut)}
+</style>
+<section class="ctl">
+<div class="row"><button class="pri" id="play">▶ Reproducir</button><button id="stop">■ Detener</button></div>
+<div class="row">
+<label>Tempo ♩ <input type="range" id="tempo" min="50" max="160" value="72"><b id="tv">72</b></label>
+<label>Empezar en <select id="from"></select></label>
+</div>
+<div class="row">
+<label><input type="checkbox" id="skip" checked> Saltar silencios largos</label>
+<label><input type="checkbox" id="met"> Metrónomo</label>
+<label><input type="checkbox" id="cnt" checked> Cuenta de un compás</label>
+</div>
+<p class="note">Ritmos transcritos de la partitura: si algún compás no suena como en el papel, avísame y lo corrijo. Recorrido: compases 1–39, D.S. al segno (2–38) y Coda (40–64). La partitura no indica tempo; ♩ = 72 es una sugerencia. Esta parte no tiene acordes.</p>
+</section>
+<script>
+{
+const M={2:[[0,4,'B4']],3:[[0,2,'A4'],[2,2/3,'A4'],[8/3,2/3,'B4'],[10/3,2/3,'C5']],4:[[0,2,'D5'],[2,1,'D5'],[3,1,'C5']],5:[[0,4,'B4']],
+8:[[1.75,.25,'E4'],[2,.5,'A4'],[2.5,.25,'G4'],[2.75,.75,'F#4'],[3.5,.5,'G4']],9:[[0,2,'B4'],[2,2,'D5','a']],
+13:[[0,1,'E4'],[1,.5,'G4'],[1.5,1,'F#4'],[2.5,1,'A4'],[3.5,.25,'G4'],[3.75,.25,'F#4']],14:[[0,4,'G4','a']],
+24:[[.75,.25,'B4'],[1,.25,'F#5'],[1.25,.25,'D#5'],[1.5,.25,'E5'],[1.75,.25,'E#5'],[2.25,.5,'F#5','s'],[2.75,1,'F#5'],[3.75,.25,'G#5']],
+25:[[0,2,'A5'],[2,1,'A#5'],[3,1,'B5']],
+29:[[.75,.25,'B4'],[1,.25,'G5'],[1.25,.25,'F#5'],[1.5,.25,'E5'],[1.75,.25,'F#5'],[2.25,.5,'E5','s'],[2.75,.25,'B4'],[3.25,.25,'D5'],[3.5,.5,'E5','f']],
+32:[[0,2,'A4'],[2,1,'A#4'],[3,1,'B4']],33:[[0,.25,'B4'],[.25,.25,'B4'],[.5,.25,'A4'],[.75,.25,'B4'],[1.25,.5,'B4','s'],[1.75,.25,'A4'],[2,2,'B4']],
+34:[[0,2,'B4'],[2,2,'Bb4']],
+35:[[0,.25,'A4'],[.25,.25,'A4'],[.5,.25,'G4'],[.75,.25,'A4'],[1.25,.5,'A4','s'],[1.75,.25,'G4'],[2,1,'A4'],[3,1,'F#4']],
+36:[[.75,.25,'B4'],[1,.25,'G5'],[1.25,.25,'F#5'],[1.5,.25,'E5'],[1.75,.25,'F#5'],[2.25,.75,'E5','f']],
+44:[[.5,.5,'C5'],[1,.5,'C5'],[1.5,.25,'D5'],[1.75,.75,'Eb5'],[2.5,.25,'D5'],[2.75,.75,'Eb5'],[3.5,.5,'F5']],45:[[0,4,'C5']],
+46:[[0,.5,'F#5'],[.5,.25,'G#5'],[.75,.25,'F#5'],[1.25,.5,'E5','s'],[1.75,.5,'E5'],[2.25,.25,'F#5'],[2.5,5.5,'F#5']],
+51:[[.75,.25,'C#5'],[1,.25,'A5'],[1.25,.25,'G#5'],[1.5,.25,'F#5'],[1.75,.25,'G#5'],[2.25,.5,'F#5','s'],[2.75,.25,'C#5'],[3.25,.25,'E5'],[3.5,.5,'F#5','f']],
+54:[[0,2,'B4'],[2,1,'B#4'],[3,1,'C#5']],55:[[0,.25,'C#5'],[.25,.25,'C#5'],[.5,.25,'B4'],[.75,.25,'C#5'],[1.25,.5,'C#5','s'],[1.75,.25,'B4'],[2,2,'C#5']],
+56:[[0,2,'C#5'],[2,2,'C5']],57:[[0,.25,'B4'],[.25,.25,'B4'],[.5,.25,'A4'],[.75,.25,'B4'],[1.25,.5,'B4','s'],[1.75,.25,'A4'],[2,1,'B4'],[3,1,'G#4']],
+58:[[.75,.25,'C#5'],[1,.25,'A5'],[1.25,.25,'G#5'],[1.5,.25,'F#5'],[1.75,.25,'G#5'],[2.25,.5,'F#5','s'],[2.75,.25,'C#5'],[3.25,.25,'E5'],[3.5,.5,'F#5']],
+60:[[1,.25,'F#4'],[1.25,.25,'E#4'],[1.5,.25,'A4'],[1.75,.25,'G#4'],[2,.25,'D5'],[2.25,1.75,'E5','a']],
+62:[[0,1.5,'A4'],[1.5,.25,'B4'],[1.75,.25,'C#5'],[2,2,'B4']],
+63:[[.5,.25,'A4'],[.75,.25,'B4'],[1,.25,'C#5'],[1.25,.25,'B4'],[1.5,.25,'A4'],[1.75,.25,'E5'],[2.25,.75,'C#5'],[10/3,1/3,'C#5'],[11/3,1/3,'E5']],
+64:[[0,6,'G#5','u']]};
+const ORD=[];for(let m=1;m<=39;m++)ORD.push([m,1]);for(let m=2;m<=38;m++)ORD.push([m,2]);for(let m=40;m<=64;m++)ORD.push([m,0]);
+const FG=[0,123,13,23,12,1,2,0,23,12,1,2,0,12,1,2,0,1,2,0,23,12,1,2,0,12,1,2,0,1,2,0];
+const ES={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'},BS={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const midi=n=>{const l=n[0],a=n.slice(1,-1),o=+n.slice(-1);return 12*(o+1)+BS[l]+(a=='#'?1:a=='b'?-1:0)};
+const nm=n=>ES[n[0]]+n.slice(1,-1).replace('#','♯').replace('b','♭')+n.slice(-1);
+const nmM=m=>['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'][m%12]+(Math.floor(m/12)-1);
+const fg=n=>String(FG[midi(n)-60]);
+// build timeline
+let EV=[],MS=[];
+function build(skip){EV=[];MS=[];let t=0,prevEmpty=false;ORD.forEach(([m,p],i)=>{const ev=M[m]||[],empty=!ev.length&&m!=47;
+ MS.push([t,m,p,i]);if(empty&&skip&&prevEmpty){prevEmpty=true;return}
+ ev.forEach(e=>EV.push({t:t+e[0],d:e[1],n:e[2],a:e[3]||'',m,p,i}));t+=4;prevEmpty=empty});
+ return t}
+let END=0;
+const $=id=>document.getElementById(id);
+const sel=$('from'),KEYS=[[1,1,'2 · Segno (entrada)'],[7,1,'8'],[12,1,'13'],[23,1,'24'],[28,1,'29'],[31,1,'32'],[34,1,'35'],[39,2,'2 · D.S. (2ª vez)'],[80,0,'44 · Coda'],[87,0,'51 · La mayor'],[90,0,'54'],[94,0,'58'],[96,0,'60'],[98,0,'62 · Final']];
+sel.innerHTML=KEYS.map((k,j)=>`<option value="${k[0]}">Compás ${k[2]}</option>`).join('');
+let ac,timer,st0=0,startBeat=0,playing=false,nextI=0,nextClick=0,spb,uiI=0,cin=0;
+function tone(n,t,d,a){const f=440*2**((midi(n)-2-69)/12);const o1=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter(),lf=ac.createOscillator(),lg=ac.createGain();
+o1.type='sawtooth';o2.type='square';o1.frequency.value=f;o2.frequency.value=f*1.002;const g2=ac.createGain();g2.gain.value=.25;
+fl.type='lowpass';fl.Q.value=2;const pk=a=='a'?.34:.26,dur=a=='s'?Math.min(d,.5)*.5*spb:d*spb*.92;
+fl.frequency.setValueAtTime(f*1.5,t);fl.frequency.linearRampToValueAtTime(f*(a=='a'?9:6),t+.04);fl.frequency.exponentialRampToValueAtTime(f*3.5,t+.25);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.03);g.gain.linearRampToValueAtTime(pk*.75,t+.12);g.gain.setValueAtTime(pk*.75,t+Math.max(.13,dur-.06));g.gain.linearRampToValueAtTime(0,t+dur);
+if(dur>.6){lf.frequency.value=5.2;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.006,t+dur*.6);lf.connect(lg);lg.connect(o1.frequency);lg.connect(o2.frequency);lf.start(t);lf.stop(t+dur+.05)}
+if(a=='f'){[o1,o2].forEach(o=>{o.frequency.setValueAtTime(f,t+dur*.4);o.frequency.exponentialRampToValueAtTime(f*.7,t+dur)})}
+o1.connect(fl);o2.connect(g2);g2.connect(fl);fl.connect(g);g.connect(ac.destination);[o1,o2].forEach(o=>{o.start(t);o.stop(t+dur+.05)})}
+function click(t,acc){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=acc?1600:1100;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.06)}
+const b2t=b=>st0+(b-startBeat)*spb;
+function sched(){const now=ac.currentTime,h=now+.15;
+ while(nextI<EV.length&&b2t(EV[nextI].t)<h){const e=EV[nextI];tone(e.n,b2t(e.t),e.d,e.a);nextI++}
+ if($('met').checked)while(b2t(nextClick)<h){if(nextClick>=startBeat)click(b2t(nextClick),(nextClick%4)==0);nextClick++}
+ else nextClick=Math.ceil((now-st0)/spb+startBeat);
+ ui(now);if((now-st0)/spb+startBeat>END+1)stop()}
+function cur(b){let k=0;for(let j=0;j<MS.length;j++)if(MS[j][0]<=b)k=j;return MS[k]}
+function ui(now){const b=(now-st0)/spb+startBeat;if(b<startBeat){$('ps').textContent='Cuenta… '+(Math.floor(b-startBeat+4)+1);return}
+ const c=cur(b);$('ms').textContent='Compás '+c[1]+(c[2]==1?' · 1ª vez':c[2]==2?' · D.S.':c[2]==0?' · Coda':'');$('ps').textContent='Tocando';
+ let on=null;for(let j=Math.max(0,nextI-12);j<EV.length;j++){const e=EV[j];if(e.t<=b&&b<e.t+e.d){on=e}if(e.t>b)break}
+ if(on){$('nt').textContent=nm(on.n);$('sd').textContent='suena '+nmM(midi(on.n)-2);setV(fg(on.n))}else setV('');
+ let k=EV.findIndex(e=>e.t+e.d>b);if(k<0)k=EV.length;if(k!==uiI){uiI=k;strip(k)}
+ $('pb').style.width=Math.min(100,b/END*100)+'%'}
+function setV(f){[1,2,3].forEach(i=>$('v'+i).classList.toggle('on',f.includes(i)&&f!=='0'))}
+function strip(k){$('st').innerHTML=EV.slice(k,k+10).map(e=>`<div class="chip"><b>${nm(e.n)}</b><span>${fg(e.n)}</span></div>`).join('')}
+async function play(){if(playing){pause();return}
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();try{await ac.resume()}catch(e){}
+ END=build($('skip').checked);spb=60/+$('tempo').value;
+ const oi=+sel.value;const ms=MS.find(x=>x[3]>=oi)||MS[0];if(startBeat===null||!paused)startBeat=ms[0];
+ nextI=EV.findIndex(e=>e.t>=startBeat-1e-6);if(nextI<0)nextI=EV.length;
+ const ci=$('cnt').checked&&!paused?4:0;st0=ac.currentTime+.1+ci*spb;
+ for(let j=0;j<ci;j++)click(ac.currentTime+.1+j*spb,j==0);nextClick=Math.ceil(startBeat);
+ paused=false;playing=true;$('play').textContent='❚❚ Pausa';strip(nextI);timer=setInterval(sched,25)}
+let paused=false;
+function pause(){clearInterval(timer);playing=false;paused=true;startBeat=(ac.currentTime-st0)/spb+startBeat;$('play').textContent='▶ Seguir';$('ps').textContent='En pausa';try{ac.suspend().then(()=>ac.resume())}catch(e){}}
+function stop(){clearInterval(timer);playing=false;paused=false;$('play').textContent='▶ Reproducir';$('ps').textContent='Listo';setV('');$('pb').style.width='0';if(ac){ac.close();ac=null}}
+$('play').onclick=play;$('stop').onclick=stop;
+$('tempo').oninput=e=>{$('tv').textContent=e.target.value;if(playing){const b=(ac.currentTime-st0)/spb+startBeat;spb=60/+e.target.value;startBeat=b;st0=ac.currentTime}};
+sel.onchange=()=>{const was=playing;stop();if(was)play()};
+$('skip').onchange=()=>{if(playing){stop()}};
+END=build(true);strip(0);
+}
+</script>
+</body>
+</html>

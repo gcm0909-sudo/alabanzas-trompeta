@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alabanzas en trompeta</title>
+<meta name="claude:search" content="Atril digital de alabanzas para trompeta con una pestaña por canción. Cada una trae un reproductor de práctica con digitación. Incluye estudios de escalas y flexibilidad. Diseño en vino y dorado latón.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#17120c);--ink:light-dark(#22180c,#f3eadb);--mut:light-dark(#6d5d45,#b9a888);--line:light-dark(#dfd2b8,#3a2e1f);--card:light-dark(#fff,#221a11);--wine:#7b1e34;--brass:#f2cd6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6f9bff;outline-offset:-3px}
+.top{background:var(--wine);color:#fff;flex:none}
+.top h1{font:700 24px/1.1 Fraunces,Georgia,serif;margin:0;padding:12px 16px 8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:thin;scrollbar-color:#ffffff66 transparent}
+.tabs button{flex:none;min-height:50px;padding:5px 14px;border:0;border-radius:10px 10px 0 0;background:#ffffff1c;color:#fff;font-weight:600;text-align:left;line-height:1.25}
+.tabs small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.tabs [aria-selected=true]{background:var(--brass);color:#21160a}
+.bar{flex:none;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar h2{font:700 22px/1.15 Fraunces,Georgia,serif;margin:0}
+.bar p{margin:0;color:var(--mut);font-size:14px}
+.sw{display:flex;border:1px solid var(--wine);border-radius:10px;overflow:hidden}
+.sw button{min-height:44px;padding:0 16px;border:0;background:var(--card);color:var(--ink);font-weight:600}
+.sw [aria-pressed=true]{background:var(--wine);color:#fff}
+main{flex:1;min-height:0;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#score{position:absolute;inset:0;overflow:auto;padding:14px 16px 40px;background:light-dark(#e9e0cd,#0f0b07)}
+#score img{display:block;width:var(--z,100%);max-width:none;height:auto;margin:0 auto 14px;background:#fff}
+#score label{display:flex;gap:10px;align-items:center;max-width:420px;margin:0 auto 12px;font-size:14px}
+#score input{flex:1;min-height:32px;accent-color:var(--wine)}
+#score p{max-width:920px;margin:0 auto 12px;font-size:14px}
+.empty{max-width:520px!important;margin:12vh auto 0!important;font-size:17px!important}
+</style>
+</head>
+<body>
+<header class="top"><h1>Alabanzas en trompeta</h1><div class="tabs" id="tabs" role="tablist"></div></header>
+<div class="bar"><div><h2 id="t"></h2><p id="s"></p></div>
+<div class="sw"><button id="bS">Partitura</button><button id="bP">Práctica</button></div></div>
+<main><div id="score"></div><div id="play"></div></main>
+<script src="canciones.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),L=CANCIONES;
+let cur=null,view='';
+const tabs=$('tabs');
+L.forEach(c=>{const b=document.createElement('button'),k=document.createElement('small');b.textContent=c.titulo;k.textContent=c.instrumento;b.append(k);b.id='tab-'+c.id;b.setAttribute('role','tab');b.onclick=()=>go(c.id);tabs.append(b)});
+const pages=c=>Array.from({length:c.paginas||0},(_,i)=>`partituras/${c.partitura}-${i+1}.png`);
+function theme(f){try{const t=document.documentElement.dataset.theme,r=f.contentDocument.documentElement;if(t)r.dataset.theme=t;else delete r.dataset.theme}catch(e){}}
+function drawScore(c){
+  const s=$('score');s.replaceChildren();s.scrollTop=0;
+  if(c.nota){const p=document.createElement('p');p.textContent=c.nota;s.append(p)}
+  if(!c.paginas){const p=document.createElement('p');p.className='empty';p.textContent=c.tecnica?'Este estudio no usa partitura: todo está en Práctica.':'Falta agregar la partitura de esta alabanza. La práctica ya está lista.';s.append(p);return}
+  const l=document.createElement('label'),r=document.createElement('input');l.append('Tamaño',r);
+  r.type='range';r.id='zoom';r.min=40;r.max=220;r.value=innerWidth>1000?75:100;r.oninput=()=>s.style.setProperty('--z',r.value+'%');r.oninput();s.append(l);
+  pages(c).forEach((u,i)=>{const m=new Image();m.src=u;m.alt=`${c.titulo}, página ${i+1}`;s.append(m)});
+}
+function show(v){view=v;$('score').hidden=v!=='partitura';$('play').hidden=v!=='practica';$('bS').setAttribute('aria-pressed',v==='partitura');$('bP').setAttribute('aria-pressed',v==='practica');
+  history.replaceState(null,'','#'+cur.id)}
+function go(id,v){
+  const c=L.find(x=>x.id===id)||L[0];
+  if(c!==cur){cur=c;$('t').textContent=c.titulo;$('s').textContent=c.detalle;drawScore(c);
+    $('play').replaceChildren();
+    if(c.practica){const f=document.createElement('iframe');f.title='Práctica de '+c.titulo;f.allow='autoplay';f.onload=()=>theme(f);f.src='practica/'+c.practica;$('play').append(f)}
+    else{const p=document.createElement('p');p.className='empty';p.style.padding='0 16px';p.textContent='Esta alabanza todavía no tiene reproductor de práctica.';$('play').append(p)}
+    [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+c.id));
+    $('tab-'+c.id).scrollIntoView({inline:'center',block:'nearest'});
+    v=v||(c.paginas?'partitura':'practica')}
+  show(v||view)}
+$('bS').onclick=()=>show('partitura');$('bP').onclick=()=>show('practica');
+tabs.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=L[(L.indexOf(cur)+d+L.length)%L.length];go(n.id);$('tab-'+n.id).focus()}};
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const mo=new MutationObserver(()=>document.querySelectorAll('iframe').forEach(theme));mo.observe(document.documentElement,{attributeFilter:['data-theme']});
+if(window.SIN_PARTITURAS)document.querySelector('.sw').hidden=true;
+go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
