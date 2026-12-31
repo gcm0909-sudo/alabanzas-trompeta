@@ -4,32 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eterno Redentor · Práctica de trompeta</title>
-<meta name="claude:search" content="Reproductor de práctica para el solo de trompeta en Si bemol de Eterno Redentor. Suena la melodía mientras muestra la nota escrita, los pistones, las próximas notas y el pentagrama del compás con su digitación. Tiene tempo, metrónomo e inicio por compás, sobre un escenario color latón.">
+<meta name="claude:search" content="Reproductor de práctica para la parte de trompeta en Si bemol de Eterno Redentor. Suena la melodía mientras muestra la nota escrita, los pistones, las próximas notas y el pentagrama del compás con su digitación. Tiene tempo, metrónomo e inicio por compás, sobre un escenario color latón.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="reproductor.css?v=2">
 </head>
 <body>
 <script src="abcjs.min.js"></script>
-<script src="reproductor.js?v=3"></script>
+<script src="reproductor.js?v=4"></script>
 <script>
 {
-const s=1/6,seis=(b,ns)=>ns.map((n,i)=>[b+i*s,s,n]);
-const m16=(b,ns)=>ns.map((n,i)=>[b+i*.25,.25,n]);
-const T={1:[[3.5,.5,'A4']],
-2:[[0,1.5,'D5'],...m16(1.5,['E5','F#5']),[2,1.5,'A5'],...m16(3.5,['G5','F#5'])],
-3:[...m16(0,['F#5','G5','F#5','E5']),[1,3,'D5']],
-4:[[0,.5,'A4'],[.5,1.5,'D5'],...m16(2,['E5','F#5']),[2.5,1.5,'A5']],
-5:[...m16(0,['B5','A5','G5','A5','G5','F#5']),[1.5,2,'G5'],[3.5,.5,'A4']],
-6:[[0,1,'B4'],...seis(1,['A4','G4','A4','B4','A4','G4']),[2,.25,'A4'],[2.25,1.75,'B4']],
-7:[...seis(0,['A4','B4','D5','E5','A5','G5']),[1,1,'F#5','G5'],[2,2,'D5']],
-8:[[0,.5,'D5'],[.5,1.5,'G5'],...m16(2,['F#5','E5','F#5','G5','F#5','E5','F#5','G5'])],
-9:[[0,.5,'A5'],[.5,1,'B5'],...m16(1.5,['A5','B5','C#6','D6','C#6','B5']),[3,1,'A5']],
-10:[...m16(0,['A5','B5','C#6','D6','C#6','B5','A5','B5','A5','B5']),[2.5,5.5,'C#6']]};
-const N={G4:[67,'Sol4','0'],A4:[69,'La4','12'],B4:[71,'Si4','2'],D5:[74,'Re5','1'],E5:[76,'Mi5','0'],'F#5':[78,'Fa#5','2'],G5:[79,'Sol5','0'],A5:[81,'La5','12'],B5:[83,'Si5','2'],'C#6':[85,'Do#6','12'],D6:[86,'Re6','1']};
-const M={};for(const m in T)M[m]=T[m].map(([b,d,n,ap])=>[b,d,[N[n][0]],[N[n][1]],N[n][2],'',undefined,ap&&N[ap]]);
-const D={M,orden:Array.from({length:11},(_,i)=>[i+1,'']),tempo:80,clave:()=>2,sec:[[0,'Compás 1 · Entrada'],[4,'Compás 5'],[5,'Compás 6 · Seisillo'],[6,'Compás 7 · Seisillo y apoyatura'],[8,'Compás 9 · Registro agudo']]};
-Reproductor({id:'eterno-redentor',titulo:'Eterno Redentor',sub:'Trompeta en Si♭ · Solo a dúo · práctica con digitación',tempo:{},datos:()=>D,
-nota:'Ritmos y notas transcritos de la partitura: si algún compás no suena como en el papel, avísame y lo corrijo. 11 compases, ♩ = 80 original. En el compás 7, (0)2 indica la apoyatura Sol5 al aire que cae de inmediato en Fa♯5 con el pistón 2.'});
+// tiempos en corcheas (12/8). Compases 1 a 19 en 4/4, todos en silencio.
+const t=1/3,sc=(b,ns)=>ns.map((n,i)=>[b+i*.5,.5,n]);
+const T={29:[[9,1,'B4'],...sc(10,['A#4','B4','E5','F#5'])],
+30:[[0,9,'G5'],[10,1.5,'E5'],[11.5,.5,'F#5']],
+31:[[0,6,'G5'],[6,3,'F#5'],[9,2*t,'B4'],[9+2*t,t,'A#4'],[10,t,'B4'],[10+t,t,'C5'],[10+2*t,t,'C#5'],[11,t,'D5'],[11+t,t,'E5'],[11+2*t,t,'F5']],
+32:[[0,9,'F#5'],[10,1,'D5'],...sc(11,['E5','F#5'])],
+33:[[0,1.5,'E5'],[1.5,.5,'Eb5'],[2,.5,'D5'],[2.5,1,'C5'],[3.5,1.5,'B4'],[5,.5,'D5'],[5.5,.5,'C5'],[6,1,'B4'],[7,.5,'C5'],[7.5,4.5,'C5']],
+36:[[1,1,'E4','s'],...sc(2,['G4','A4','Bb4']),[3.5,1,'B4','s'],[4.5,1,'D5','s'],[5.5,.5,'B4'],[6,2,'E5'],[8,1,'Bb4'],...sc(9,['A4','Bb4']),[10,1.5,'A4'],[11.5,.5,'G4']],
+37:[[0,12,'E4']],
+78:[[0,6,'F#4'],[6,3,'G4'],[9,3,'A4']],
+79:[[0,3,'B4'],[4,1,'B4'],...sc(5,['E5','F#5']),[6,3,'G5'],...sc(9,['F#5','E5','D#5','E5','F#5']),[11.5,12.5,'D#5']]};
+const N={E4:[64,'Mi4','12'],'F#4':[66,'Fa#4','2'],G4:[67,'Sol4','0'],A4:[69,'La4','12'],'A#4':[70,'La#4','1'],Bb4:[70,'Sib4','1'],B4:[71,'Si4','2'],C5:[72,'Do5','0'],'C#5':[73,'Do#5','12'],D5:[74,'Re5','1'],'D#5':[75,'Re#5','2'],Eb5:[75,'Mib5','2'],E5:[76,'Mi5','0'],F5:[77,'Fa5','1'],'F#5':[78,'Fa#5','2'],G5:[79,'Sol5','0']};
+const M={};for(const m in T)M[m]=T[m].map(([b,d,n,a])=>[b,d,[N[n][0]],[N[n][1]],N[n][2],a||'']);
+const L=[[1,'Introducción'],[9,'A'],[21,'B'],[37,'C'],[48,'D'],[56,'E'],[60,'F'],[65,'G'],[74,'H']],letra=m=>L.filter(x=>x[0]<=m).pop()[1];
+const D={M,orden:Array.from({length:80},(_,i)=>[i+1,letra(i+1)]),tempo:180,inicio:28,clave:()=>1,sec:[[28,'Compás 29 · Entrada'],[30,'Compás 31 · Tresillos'],[31,'Compás 32'],[32,'Compás 33 · Síncopas'],[35,'Compás 36'],[77,'Compás 78 · Final'],[0,'Compás 1 · Inicio']]};
+Reproductor({id:'eterno-redentor-2',titulo:'Eterno Redentor',sub:'Trompeta en Si♭ · Autor: Javier Quiñones · Arr. trompeta: Cristian Orellana · práctica con digitación',compas:12,pulso:3,
+tempo:{min:90,max:270,paso:3,figura:'♪',rotulo:v=>`${v} (♩. = ${Math.round(v/3)})`},datos:()=>D,
+nota:'Ritmos y notas transcritos de la partitura: si algún compás no suena como en el papel, avísame y lo corrijo. 80 compases: del 1 al 19 en 4/4 (silencio) y desde el 20 en 12/8. La partitura no indica tempo; ♩. = 60 es una sugerencia. El metrónomo marca la negra con puntillo.'});
 }
 </script>
 </body>

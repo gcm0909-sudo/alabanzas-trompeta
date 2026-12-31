@@ -50,7 +50,7 @@ function piezas(s,l,nota){const o=[];while(l>0){const g=s%GR,q=GR-g;let d;
   o.push(d);s+=d;l-=d}return o}
 function abcCompas(x){const t0=x[0],m=x[1],cl=D.clave?D.clave(m):0,est={},base=l=>{const i=SOS.indexOf(l);return cl>0&&i<cl?1:cl<0&&i>=7+cl?-1:0};
  const evs=EV.map((e,j)=>({e,a:Math.max(e.t,t0)-t0,b:Math.min(e.t+e.d,EV[j+1]?Math.max(EV[j+1].t,e.t+.01):1e9,t0+K)-t0,ini:e.t>=t0-1e-6,fin:Math.min(e.t+e.d,EV[j+1]?EV[j+1].t:1e9)<=t0+K+1e-6})).filter(v=>v.b-v.a>.02);
- const nota=(e,lig)=>{const una=nm=>{const q=nm.match(/^(Do|Re|Mi|Fa|Sol|La|Si)([♯♭]*)(\d)$/),l=LE.indexOf(q[1]),a=[...q[2]].reduce((c,z)=>c+(z==='♯'?1:-1),0),o=+q[3],k=l+'_'+o,v=k in est?est[k]:base(l);let p='';if(!lig&&a!==v){p=a===0?'=':a>0?'^'.repeat(a):'_'.repeat(-a);est[k]=a}
+ const nota=(e,lig)=>{const una=nm=>{const q=nm.match(/^(Do|Re|Mi|Fa|Sol|La|Si)([♯♭]*)(\d)$/),l=LE.indexOf(q[1]),a=[...q[2]].reduce((c,z)=>c+(z==='♯'?1:-1),0),o=+q[3],k=l+'_'+o,v=k in est?est[k]:base(l);let p='';if(a!==v){p=a===0?'=':a>0?'^'.repeat(a):'_'.repeat(-a);est[k]=a}
    const L='CDEFGAB'[l];return p+(o>4?L.toLowerCase()+"'".repeat(o-5):L+','.repeat(4-o))},ap=e.ap&&!lig?'{/'+una(e.ap.nm)+'}':'',ns=e.nm.map(una).reverse();return ap+( ns.length>1?'['+ns.join('')+']':ns[0])},dig=e=>(e.ap?`(${e.ap.f})`:'')+e.f;
  let out='',w=[],pos=0;const ART={s:'.',a:'!>!'};
  const sil=(s,l)=>piezas(s,l,false).forEach(d=>{out+=(s%GR===0?' ':'')+'z'+d;s+=d});
@@ -58,7 +58,7 @@ function abcCompas(x){const t0=x[0],m=x[1],cl=D.clave?D.clave(m):0,est={},base=l
  let i=0;while(i<evs.length){const v=evs[i],ter=Math.abs(v.a*US-U(v.a))>.05||Math.abs(v.b*US-U(v.b))>.05;
   if(ter){const an=Math.abs((v.b-v.a)*1.5-Math.round((v.b-v.a)*1.5))<.05&&Math.abs(v.a%2*1.5-Math.round(v.a%2*1.5))<.05&&(v.b-v.a)>.6?2:1,ws=Math.floor(v.a/an+1e-3)*an,seis=v.b-v.a<.24,N=seis?6:3,sl=an/N;
    if(U(ws)>pos)sil(pos,U(ws)-pos);let k=0,it=[];while(k<N){const q=evs[i],p=ws+k*sl;if(q&&Math.abs(q.a-p)<.05){const n=Math.max(1,Math.round((q.b-q.a)/sl));it.push([q,n]);k+=n;i++}else{it.push([null,1]);k++}}
-   out+=seis?` (6:4:${it.length}`:` (3:2:${it.length}`;it.forEach(([q,n])=>{const d=n*(seis?1:an===2?4:2);if(!q)out+='z'+d;else{out+=(ART[q.e.a]||'')+nota(q.e,!q.ini)+d+(q.fin?'':'-');NOT.push(q.e);w.push(q.ini?dig(q.e):'*')}});out+=' ';pos=U(ws+an);continue}
+   out+=(U(ws)%GR===0?' ':'')+(seis?`(6:4:${it.length}`:`(3:2:${it.length}`);it.forEach(([q,n])=>{const d=n*(seis||K===12?1:an===2?4:2);if(!q)out+='z'+d;else{out+=(ART[q.e.a]||'')+nota(q.e,!q.ini)+d+(q.fin?'':'-');NOT.push(q.e);w.push(q.ini?dig(q.e):'*')}});out+=' ';pos=U(ws+an);continue}
   const a=U(v.a),b=U(v.b);if(a>pos)sil(pos,a-pos);let s=a;const ps=piezas(a,b-a,true);
   ps.forEach((d,j)=>{const lig=j>0||!v.ini;out+=(s%GR===0||d>=(K===12?4:4)?' ':'')+(lig?'':ART[v.e.a]||'')+nota(v.e,lig)+d+(j<ps.length-1||!v.fin?'-':'');NOT.push(v.e);w.push(lig?'*':dig(v.e));s+=d});pos=b;i++}
  if(pos===0)out='z'+BAR;else if(pos<BAR)sil(pos,BAR-pos);
