@@ -78,10 +78,13 @@ function go(id,v){
     $('tab-'+c.id).scrollIntoView({inline:'center',block:'nearest'});
     v=v||(c.paginas?'partitura':'practica')}
   show(v||view)}
-if(mem.get())derive(mem.get()).then(async k=>{await abrir(pages(L.find(c=>c.paginas))[0],k);key=k;drawScore(cur)}).catch(()=>{});
+// Enlace directo: #clave=LACLAVE/id-de-la-alabanza abre las partituras sin escribir nada
+function enlace(){const m=location.hash.match(/^#clave=([^/]+)\/?(.*)$/);if(!m)return null;const p=decodeURIComponent(m[1]).toLowerCase();mem.set(p);history.replaceState(null,'','#'+m[2]);return p}
+const usar=p=>derive(p).then(async k=>{await abrir(pages(L.find(c=>c.paginas))[0],k);key=k;drawScore(cur)}).catch(()=>{});
+const p0=enlace()||mem.get();if(p0)usar(p0);
 $('bS').onclick=()=>show('partitura');$('bP').onclick=()=>show('practica');
 tabs.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=L[(L.indexOf(cur)+d+L.length)%L.length];go(n.id);$('tab-'+n.id).focus()}};
-addEventListener('hashchange',()=>go(location.hash.slice(1)));
+addEventListener('hashchange',()=>{const p=enlace();if(p&&!key)usar(p);go(location.hash.slice(1))});
 const mo=new MutationObserver(()=>document.querySelectorAll('iframe').forEach(theme));mo.observe(document.documentElement,{attributeFilter:['data-theme']});
 if(window.SIN_PARTITURAS)document.querySelector('.sw').hidden=true;
 go(location.hash.slice(1));
