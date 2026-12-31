@@ -2,8 +2,9 @@
 // Cada página llama a Reproductor({...}) con sus datos:
 //  titulo, sub, nota, id · compas (tiempos por compás) · pulso (cada cuántos tiempos suena el metrónomo)
 //  tempo:{min,max,paso,rotulo(v)} · partes:['Trompeta 1',…] · ejercicios:['…'] (opcionales)
-//  datos(parte,ejercicio) → {M:{compás:[[tiempo,duración,[midi],[nombre],digitación,articulación,libro]]}, orden:[[compás,rótulo]], sec:[[índice de orden,texto]], inicio, tempo}
+//  datos(parte,ejercicio) → {M:{compás:[[tiempo,duración,[midi],[nombre],digitación,articulación,libro,apoyatura]]}, orden:[[compás,rótulo]], sec:[[índice de orden,texto]], inicio, tempo}
 //  clave(compás) → alteraciones de la armadura (+sostenidos, −bemoles); se usa en el pentagrama
+//  apoyatura (opcional) → [midi,nombre,digitación] de la nota breve que se toca justo antes
 //  articulación: s=corta, a=acento, f=caída, g=glissando a la siguiente
 function Reproductor(C){
 const $=i=>document.getElementById(i),K=C.compas||4,PU=C.pulso||1,rot=C.tempo.rotulo||(v=>v),EJ=C.ejercicios,PA=C.partes;
@@ -49,17 +50,17 @@ function piezas(s,l,nota){const o=[];while(l>0){const g=s%GR,q=GR-g;let d;
   o.push(d);s+=d;l-=d}return o}
 function abcCompas(x){const t0=x[0],m=x[1],cl=D.clave?D.clave(m):0,est={},base=l=>{const i=SOS.indexOf(l);return cl>0&&i<cl?1:cl<0&&i>=7+cl?-1:0};
  const evs=EV.map((e,j)=>({e,a:Math.max(e.t,t0)-t0,b:Math.min(e.t+e.d,EV[j+1]?Math.max(EV[j+1].t,e.t+.01):1e9,t0+K)-t0,ini:e.t>=t0-1e-6,fin:Math.min(e.t+e.d,EV[j+1]?EV[j+1].t:1e9)<=t0+K+1e-6})).filter(v=>v.b-v.a>.02);
- const nota=(e,lig)=>{const ns=e.nm.map(nm=>{const q=nm.match(/^(Do|Re|Mi|Fa|Sol|La|Si)([♯♭]*)(\d)$/),l=LE.indexOf(q[1]),a=[...q[2]].reduce((c,z)=>c+(z==='♯'?1:-1),0),o=+q[3],k=l+'_'+o,v=k in est?est[k]:base(l);let p='';if(!lig&&a!==v){p=a===0?'=':a>0?'^'.repeat(a):'_'.repeat(-a);est[k]=a}
-   const L='CDEFGAB'[l];return p+(o>4?L.toLowerCase()+"'".repeat(o-5):L+','.repeat(4-o))}).reverse();return ns.length>1?'['+ns.join('')+']':ns[0]};
+ const nota=(e,lig)=>{const una=nm=>{const q=nm.match(/^(Do|Re|Mi|Fa|Sol|La|Si)([♯♭]*)(\d)$/),l=LE.indexOf(q[1]),a=[...q[2]].reduce((c,z)=>c+(z==='♯'?1:-1),0),o=+q[3],k=l+'_'+o,v=k in est?est[k]:base(l);let p='';if(!lig&&a!==v){p=a===0?'=':a>0?'^'.repeat(a):'_'.repeat(-a);est[k]=a}
+   const L='CDEFGAB'[l];return p+(o>4?L.toLowerCase()+"'".repeat(o-5):L+','.repeat(4-o))},ap=e.ap&&!lig?'{/'+una(e.ap.nm)+'}':'',ns=e.nm.map(una).reverse();return ap+( ns.length>1?'['+ns.join('')+']':ns[0])},dig=e=>(e.ap?`(${e.ap.f})`:'')+e.f;
  let out='',w=[],pos=0;const ART={s:'.',a:'!>!'};
  const sil=(s,l)=>piezas(s,l,false).forEach(d=>{out+=(s%GR===0?' ':'')+'z'+d;s+=d});
  const U=v=>Math.round(v*US);
  let i=0;while(i<evs.length){const v=evs[i],ter=Math.abs(v.a*US-U(v.a))>.05||Math.abs(v.b*US-U(v.b))>.05;
-  if(ter){const an=Math.abs((v.b-v.a)*1.5-Math.round((v.b-v.a)*1.5))<.05&&Math.abs(v.a%2*1.5-Math.round(v.a%2*1.5))<.05&&(v.b-v.a)>.6?2:1,ws=Math.floor(v.a/an+1e-3)*an,sl=an/3;
-   if(U(ws)>pos)sil(pos,U(ws)-pos);let k=0,it=[];while(k<3){const q=evs[i],p=ws+k*sl;if(q&&Math.abs(q.a-p)<.05){const n=Math.max(1,Math.round((q.b-q.a)/sl));it.push([q,n]);k+=n;i++}else{it.push([null,1]);k++}}
-   out+=` (3:2:${it.length}`;it.forEach(([q,n])=>{const d=n*(an===2?4:2);if(!q)out+='z'+d;else{out+=(ART[q.e.a]||'')+nota(q.e,!q.ini)+d+(q.fin?'':'-');NOT.push(q.e);w.push(q.ini?q.e.f:'*')}});out+=' ';pos=U(ws+an);continue}
+  if(ter){const an=Math.abs((v.b-v.a)*1.5-Math.round((v.b-v.a)*1.5))<.05&&Math.abs(v.a%2*1.5-Math.round(v.a%2*1.5))<.05&&(v.b-v.a)>.6?2:1,ws=Math.floor(v.a/an+1e-3)*an,seis=v.b-v.a<.24,N=seis?6:3,sl=an/N;
+   if(U(ws)>pos)sil(pos,U(ws)-pos);let k=0,it=[];while(k<N){const q=evs[i],p=ws+k*sl;if(q&&Math.abs(q.a-p)<.05){const n=Math.max(1,Math.round((q.b-q.a)/sl));it.push([q,n]);k+=n;i++}else{it.push([null,1]);k++}}
+   out+=seis?` (6:4:${it.length}`:` (3:2:${it.length}`;it.forEach(([q,n])=>{const d=n*(seis?1:an===2?4:2);if(!q)out+='z'+d;else{out+=(ART[q.e.a]||'')+nota(q.e,!q.ini)+d+(q.fin?'':'-');NOT.push(q.e);w.push(q.ini?dig(q.e):'*')}});out+=' ';pos=U(ws+an);continue}
   const a=U(v.a),b=U(v.b);if(a>pos)sil(pos,a-pos);let s=a;const ps=piezas(a,b-a,true);
-  ps.forEach((d,j)=>{const lig=j>0||!v.ini;out+=(s%GR===0||d>=(K===12?4:4)?' ':'')+(lig?'':ART[v.e.a]||'')+nota(v.e,lig)+d+(j<ps.length-1||!v.fin?'-':'');NOT.push(v.e);w.push(lig?'*':v.e.f);s+=d});pos=b;i++}
+  ps.forEach((d,j)=>{const lig=j>0||!v.ini;out+=(s%GR===0||d>=(K===12?4:4)?' ':'')+(lig?'':ART[v.e.a]||'')+nota(v.e,lig)+d+(j<ps.length-1||!v.fin?'-':'');NOT.push(v.e);w.push(lig?'*':dig(v.e));s+=d});pos=b;i++}
  if(pos===0)out='z'+BAR;else if(pos<BAR)sil(pos,BAR-pos);
  return{abc:`"^c. ${m}"`+out.trim(),w:w.join(' '),cl}}
 function penta(b,on){if(!window.ABCJS)return;const n=nVer(),j=Math.max(0,MSV.findIndex((x,i)=>i===MSV.length-1||MSV[i+1][0]>b+1e-6)),pg=Math.floor(j/n);
@@ -76,7 +77,7 @@ function build(){
  const own=D.M,oth=$('otra').checked&&PA?C.datos(1-parte,ej).M:null,skip=$('skip').checked;EV=[];EO=[];MS=[];let t=0,car=0,prev=false;
  D.orden.forEach(([m,r],i)=>{const a=own[m]||[],b=oth&&oth[m]||[],all=a.concat(b),vacio=!all.length&&car<=1e-6;
   car=Math.max(0,car-K,...all.map(e=>e[0]+e[1]-K));
-  const mk=e=>({t:t+e[0],d:e[1],n:e[2],nm:e[3].map(nom),f:e[4],a:e[5]||'',lib:e[6],i});
+  const mk=e=>({t:t+e[0],d:e[1],n:e[2],nm:e[3].map(nom),f:e[4],a:e[5]||'',lib:e[6],ap:e[7]&&{n:e[7][0],nm:nom(e[7][1]),f:e[7][2]},i});
   const salta=vacio&&skip&&prev;MS.push([t,m,r,i,salta]);prev=vacio;if(salta)return;
   a.forEach(e=>EV.push(mk(e)));b.forEach(e=>EO.push(mk(e)));t+=K});
  END=t;MSV=MS.filter(x=>!x[4]);pgA=-9}
@@ -90,14 +91,14 @@ function tono(m,t,d,a,vol,sigM){const f=440*2**((m-2-69)/12),o1=ac.createOscilla
  o1.connect(fl);o2.connect(g2);g2.connect(fl);fl.connect(g);g.connect(out);os.forEach(o=>{o.start(t);o.stop(t+dur+.05)})}
 function clic(t,ac1){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ac1?1600:1100;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(out);o.start(t);o.stop(t+.06)}
 const b2t=b=>st0+(b-startBeat)*spb,ahora=()=>(ac.currentTime-st0)/spb+startBeat;
-function suena(e,vol,sg){const ns=$('sup').checked?e.n.slice(0,1):e.n;ns.forEach(n=>tono(n,b2t(e.t),e.d,e.a,vol*(ns.length>1?.6:1),sg&&sg.n[0]))}
+function suena(e,vol,sg){const ns=$('sup').checked?e.n.slice(0,1):e.n;const q=e.ap?Math.min(.09,e.d*spb*.3)/spb:0;if(q)tono(e.ap.n,b2t(e.t),q,'',vol);ns.forEach(n=>tono(n,b2t(e.t+q),e.d-q,e.a,vol*(ns.length>1?.6:1),sg&&sg.n[0]))}
 function sched(){const h=ac.currentTime+.15;
  while(nI<EV.length&&b2t(EV[nI].t)<h){if(!$('mudo').checked)suena(EV[nI],1,EV[nI+1]);nI++}
  while(nO<EO.length&&b2t(EO[nO].t)<h){suena(EO[nO],.5);nO++}
  while(b2t(nC)<h){if($('met').checked&&nC>=startBeat-1e-6&&nC<END)clic(b2t(nC),nC%K===0);nC+=PU}
  ui();if(ahora()>=END){if($('rep').checked){const T=$('tempo');T.value=+T.value+ +$('sube').value;tv();const b=inicioBeat();callar();seguir=null;arrancar(b,$('cnt').checked);return}if(ahora()>END+K/4)stop()}}
 function setV(f){[1,2,3].forEach(i=>$('v'+i).classList.toggle('on',f.includes(i)))}
-function pinta(e){$('nt').textContent=e.nm[0];$('sd').textContent=(e.nm.length>1&&!$('sup').checked?'Acorde: '+e.nm.join(' · ')+' — ':'')+'suena '+real(e.n[0],e.nm[0])+(e.lib&&e.lib!==e.f?` · posición alternativa (libro: ${e.lib})`:'')}
+function pinta(e){$('nt').textContent=e.nm[0];$('sd').textContent=(e.nm.length>1&&!$('sup').checked?'Acorde: '+e.nm.join(' · ')+' — ':'')+'suena '+real(e.n[0],e.nm[0])+(e.lib&&e.lib!==e.f?` · posición alternativa (libro: ${e.lib})`:'')+(e.ap?` · con apoyatura ${e.ap.nm} (${e.ap.f==='0'?'al aire':e.ap.f})`:'')}
 function ui(){const b=ahora();if(b<startBeat){$('ps').textContent='Cuenta… '+(Math.floor((b-startBeat+K)/PU)+1);return}
  let c=MS[0];for(const x of MS)if(!x[4]&&x[0]<=b)c=x;$('ms').textContent='Compás '+c[1]+(c[2]?' · '+c[2]:'');$('ps').textContent='Tocando';
  const on=EV.find(e=>e.t<=b&&b<e.t+e.d);if(on){pinta(on);setV(on.f)}else setV('');penta(b,on);

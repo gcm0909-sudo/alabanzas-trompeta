@@ -5,6 +5,7 @@ const CANCIONES=[
  {id:'al-que-es-digno',titulo:'Al que es Digno',instrumento:'Alabanza',detalle:'Trompeta en Si♭ · Marcos Witt · Adap. Pablo Araya R.',partitura:'al-que-es-digno',paginas:3,practica:'al-que-es-digno.html'},
  {id:'siempre-estuviste-aqui',titulo:'Siempre estuviste aquí',instrumento:'Alabanza',detalle:'Trompetas en Si♭ 1 y 2 · 12/8 · ♪ = 180',partitura:'siempre-estuviste-aqui',paginas:3,practica:'siempre-estuviste-aqui.html'},
  {id:'tu-me-reivindicaras',titulo:'Tu me reivindicarás',instrumento:'Alabanza',detalle:'Trompeta en Si♭ · Barro de Dios · ♩ = 153',partitura:'tu-me-reivindicaras',paginas:2,practica:'tu-me-reivindicaras.html'},
+ {id:'eterno-redentor',titulo:'Eterno Redentor',instrumento:'Alabanza',detalle:'Trompeta en Si♭ · Solo a dúo · ♩ = 80',partitura:'eterno-redentor',paginas:1,practica:'eterno-redentor.html'},
  {id:'escalas-con-sostenidos',titulo:'Escalas con sostenidos',instrumento:'Técnica',detalle:'Estudio de escalas',practica:'escalas-con-sostenidos.html',tecnica:1},
  {id:'escalas-relativas',titulo:'Escalas relativas',instrumento:'Técnica',detalle:'Estudio de escalas',practica:'escalas-relativas.html',tecnica:1},
  {id:'flexibilidad',titulo:'Flexibilidad',instrumento:'Técnica',detalle:'Estudio de flexibilidad',practica:'flexibilidad.html',tecnica:1}

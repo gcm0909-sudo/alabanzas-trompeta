@@ -43,7 +43,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 <div class="bar"><div><h2 id="t"></h2><p id="s"></p></div>
 <div class="sw"><button id="bS">Partitura</button><button id="bP">Práctica</button></div></div>
 <main><div id="score"></div><div id="play"></div></main>
-<script src="canciones.js?v=3"></script>
+<script src="canciones.js?v=6"></script>
 <script>
 {
 const $=i=>document.getElementById(i),L=CANCIONES;
@@ -72,7 +72,7 @@ function go(id,v){
   const c=L.find(x=>x.id===id)||L[0];
   if(c!==cur){cur=c;$('t').textContent=c.titulo;$('s').textContent=c.detalle;drawScore(c);
     $('play').replaceChildren();
-    if(c.practica){const f=document.createElement('iframe');f.title='Práctica de '+c.titulo;f.allow='autoplay';f.onload=()=>theme(f);f.src='practica/'+c.practica+'?v=5';$('play').append(f)}
+    if(c.practica){const f=document.createElement('iframe');f.title='Práctica de '+c.titulo;f.allow='autoplay';f.onload=()=>theme(f);f.src='practica/'+c.practica+'?v=6';$('play').append(f)}
     else{const p=document.createElement('p');p.className='empty';p.style.padding='0 16px';p.textContent='Esta alabanza todavía no tiene reproductor de práctica.';$('play').append(p)}
     [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+c.id));
     $('tab-'+c.id).scrollIntoView({inline:'center',block:'nearest'});

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eterno Redentor · Práctica de trompeta</title>
+<meta name="claude:search" content="Reproductor de práctica para el solo de trompeta en Si bemol de Eterno Redentor. Suena la melodía mientras muestra la nota escrita, los pistones, las próximas notas y el pentagrama del compás con su digitación. Tiene tempo, metrónomo e inicio por compás, sobre un escenario color latón.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reproductor.css?v=2">
+</head>
+<body>
+<script src="abcjs.min.js"></script>
+<script src="reproductor.js?v=3"></script>
+<script>
+{
+const s=1/6,seis=(b,ns)=>ns.map((n,i)=>[b+i*s,s,n]);
+const m16=(b,ns)=>ns.map((n,i)=>[b+i*.25,.25,n]);
+const T={1:[[3.5,.5,'A4']],
+2:[[0,1.5,'D5'],...m16(1.5,['E5','F#5']),[2,1.5,'A5'],...m16(3.5,['G5','F#5'])],
+3:[...m16(0,['F#5','G5','F#5','E5']),[1,3,'D5']],
+4:[[0,.5,'A4'],[.5,1.5,'D5'],...m16(2,['E5','F#5']),[2.5,1.5,'A5']],
+5:[...m16(0,['B5','A5','G5','A5','G5','F#5']),[1.5,2,'G5'],[3.5,.5,'A4']],
+6:[[0,1,'B4'],...seis(1,['A4','G4','A4','B4','A4','G4']),[2,.25,'A4'],[2.25,1.75,'B4']],
+7:[...seis(0,['A4','B4','D5','E5','A5','G5']),[1,1,'F#5','G5'],[2,2,'D5']],
+8:[[0,.5,'D5'],[.5,1.5,'G5'],...m16(2,['F#5','E5','F#5','G5','F#5','E5','F#5','G5'])],
+9:[[0,.5,'A5'],[.5,1,'B5'],...m16(1.5,['A5','B5','C#6','D6','C#6','B5']),[3,1,'A5']],
+10:[...m16(0,['A5','B5','C#6','D6','C#6','B5','A5','B5','A5','B5']),[2.5,5.5,'C#6']]};
+const N={G4:[67,'Sol4','0'],A4:[69,'La4','12'],B4:[71,'Si4','2'],D5:[74,'Re5','1'],E5:[76,'Mi5','0'],'F#5':[78,'Fa#5','2'],G5:[79,'Sol5','0'],A5:[81,'La5','12'],B5:[83,'Si5','2'],'C#6':[85,'Do#6','12'],D6:[86,'Re6','1']};
+const M={};for(const m in T)M[m]=T[m].map(([b,d,n,ap])=>[b,d,[N[n][0]],[N[n][1]],N[n][2],'',undefined,ap&&N[ap]]);
+const D={M,orden:Array.from({length:11},(_,i)=>[i+1,'']),tempo:80,clave:()=>2,sec:[[0,'Compás 1 · Entrada'],[4,'Compás 5'],[5,'Compás 6 · Seisillo'],[6,'Compás 7 · Seisillo y apoyatura'],[8,'Compás 9 · Registro agudo']]};
+Reproductor({id:'eterno-redentor',titulo:'Eterno Redentor',sub:'Trompeta en Si♭ · Solo a dúo · práctica con digitación',tempo:{},datos:()=>D,
+nota:'Ritmos y notas transcritos de la partitura: si algún compás no suena como en el papel, avísame y lo corrijo. 11 compases, ♩ = 80 original. En el compás 7, (0)2 indica la apoyatura Sol5 al aire que cae de inmediato en Fa♯5 con el pistón 2.'});
+}
+</script>
+</body>
+</html>
